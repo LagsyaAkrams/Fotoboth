@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BACKSTAGE PHOTOBOX • Band & Gig Edition</title>
+  <title>BACKSTAGE PHOTOBOX • Indie Band Album Art Edition</title>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
   <style>
@@ -362,7 +362,7 @@
     }
     .template-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 18px;
       margin-bottom: 28px;
     }
@@ -398,7 +398,7 @@
     }
 
     .mini-strip-preview {
-      width: 126px;
+      width: 136px;
       padding: 8px;
       border-radius: 4px;
       margin-bottom: 12px;
@@ -413,6 +413,15 @@
       font-weight: 700;
       letter-spacing: 0.5px;
       text-align: center;
+    }
+    .mini-band-banner {
+      width: 100%;
+      height: 36px;
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .mini-strip-preview img {
       width: 100%;
@@ -482,7 +491,7 @@
     }
     #finalCanvas {
       max-width: 100%;
-      max-height: 62vh;
+      max-height: 68vh;
       box-shadow: 0 15px 40px rgba(0,0,0,0.85);
       border: 1px solid #333;
     }
@@ -652,59 +661,59 @@
       </div>
     </section>
 
-    <!-- HALAMAN 2: TEMPLATE BAND INDIE & STUDIO -->
+    <!-- HALAMAN 2: TEMPLATE BAND INDIE & ALBUM ART -->
     <section id="page-template" class="page">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
         <div class="section-header">
           <h2>💿 PILIH TEMA ALBUM & BAND INDIE</h2>
-          <p>Pilih bingkai terinspirasi dari visual album band favoritmu (Dongker, The Adams, ERK, dll).</p>
+          <p>Setiap bingkai dilengkapi ilustrasi album art & siluet panggung khas masing-masing band.</p>
         </div>
-        <button class="btn btn-outline" onclick="shuffleRandomPreviews()">🎲 ACAK FOTO PREVIEW</button>
+        <button class="btn btn-outline" onclick="shuffleRandomPreviews()">🎲 ACAK POSE PREVIEW</button>
       </div>
 
       <!-- KATEGORI 1: INDIE BAND EDITION -->
-      <div class="tpl-category-title">🔥 INDIE BAND EDITION</div>
+      <div class="tpl-category-title">🔥 INDIE BAND ALBUM ART EDITION</div>
       <div class="template-grid">
         <!-- 1. DONGKER -->
         <div class="tpl-card selected" onclick="selectTemplate('dongker-cergam', this, 'DONGKER • CERGAM PUNK')">
           <div class="mini-strip-preview" style="background:#0033cc; color:#ffd60a; border-color:#ffd60a;" id="preview-dongker-cergam"></div>
           <strong>DONGKER • CERGAM</strong>
-          <small>Biru elektrik & kuning komik punk</small>
+          <small>Balaclava art, komik punk & siluet gitaris</small>
         </div>
 
         <!-- 2. THE ADAMS -->
         <div class="tpl-card" onclick="selectTemplate('the-adams', this, 'THE ADAMS • AGTERPLAAS')">
           <div class="mini-strip-preview" style="background:#ffbe0b; color:#1d3557; border-color:#1d3557;" id="preview-the-adams"></div>
           <strong>THE ADAMS • AGTERPLAAS</strong>
-          <small>Kuning hangat power-pop & biru navy</small>
+          <small>Sunburst power-pop, kacamata retro & synth</small>
         </div>
 
         <!-- 3. EFEK RUMAH KACA -->
         <div class="tpl-card" onclick="selectTemplate('erk-gelap', this, 'EFEK RUMAH KACA • KAMAR GELAP')">
-          <div class="mini-strip-preview" style="background:#1a0505; color:#f1faee; border-color:#9b111e;" id="preview-erk-gelap"></div>
+          <div class="mini-strip-preview" style="background:#1a0505; color:#f1faee; border-color:#c1121f;" id="preview-erk-gelap"></div>
           <strong>ERK • KAMAR GELAP</strong>
-          <small>Marun kelam & merah ruang cuci film</small>
+          <small>Roll film darkroom, spektrum Sinestesia & mic</small>
         </div>
 
         <!-- 4. PERUNGGU -->
         <div class="tpl-card" onclick="selectTemplate('perunggu-memo', this, 'PERUNGGU • MEMORANDUM')">
-          <div class="mini-strip-preview" style="background:#0f1c2e; color:#fca311; border-color:#e0e1dd;" id="preview-perunggu-memo"></div>
+          <div class="mini-strip-preview" style="background:#0f1c2e; color:#fca311; border-color:#fca311;" id="preview-perunggu-memo"></div>
           <strong>PERUNGGU • MEMORANDUM</strong>
-          <small>Navy pulang kerja & aksen stabilo</small>
+          <small>Stempel dokumen, dasi kantor & trio panggung</small>
         </div>
 
         <!-- 5. THE SIGIT -->
         <div class="tpl-card" onclick="selectTemplate('the-sigit', this, 'THE SIGIT • DETOURN')">
           <div class="mini-strip-preview" style="background:#12081c; color:#ff9e00; border-color:#9d4edd;" id="preview-the-sigit"></div>
           <strong>THE SIGIT • DETOURN</strong>
-          <small>Hitam psikedelik, ungu & oranye api</small>
+          <small>Mata segitiga psikedelik & formasi 4 personel</small>
         </div>
 
         <!-- 6. HINDIA -->
         <div class="tpl-card" onclick="selectTemplate('hindia-bayangan', this, 'HINDIA • BAYANGAN')">
           <div class="mini-strip-preview" style="background:#2b2d42; color:#edf2f4; border-color:#a3b18a;" id="preview-hindia-bayangan"></div>
           <strong>HINDIA • BAYANGAN</strong>
-          <small>Abu-abu melankolis & hijau sage</small>
+          <small>Siluet bayangan menari & fase bulan sabit</small>
         </div>
       </div>
 
@@ -714,25 +723,25 @@
         <div class="tpl-card" onclick="selectTemplate('gig-black', this, 'BACKSTAGE GIG • 2026')">
           <div class="mini-strip-preview" style="background:#111114; color:#f1faee; border-color:#e63946;" id="preview-gig-black"></div>
           <strong>BACKSTAGE NOIR</strong>
-          <small>Hitam pekat • Aksen merah amp</small>
+          <small>Hitam pekat • Panggung full band</small>
         </div>
 
         <div class="tpl-card" onclick="selectTemplate('vintage-vinyl', this, 'VINTAGE VINYL SESSION')">
           <div class="mini-strip-preview" style="background:#f2e8cf; color:#2b2d42; border-color:#bc4749;" id="preview-vintage-vinyl"></div>
           <strong>VINTAGE VINYL</strong>
-          <small>Krem retro • Sampul piringan hitam</small>
+          <small>Krem retro • Piringan hitam 33⅓ RPM</small>
         </div>
 
         <div class="tpl-card" onclick="selectTemplate('marshall-gold', this, 'GOLD AMP STAGE')">
           <div class="mini-strip-preview" style="background:#1c1917; color:#ffb703; border-color:#ffb703;" id="preview-marshall-gold"></div>
           <strong>GOLD AMPLIFIER</strong>
-          <small>Dark cabinet • Aksen emas klasik</small>
+          <small>Dark cabinet • Stack amplifier & petir</small>
         </div>
 
         <div class="tpl-card" onclick="selectTemplate('indie-zine', this, 'UNDERGROUND ZINE')">
           <div class="mini-strip-preview" style="background:#f8f9fa; color:#111111; border-color:#212529;" id="preview-indie-zine"></div>
           <strong>INDIE PUNK ZINE</strong>
-          <small>Putih bersih • Gaya poster fotokopi</small>
+          <small>Putih bersih • Gaya poster fotokopi DIY</small>
         </div>
       </div>
 
@@ -753,7 +762,7 @@
     <section id="page-result" class="page">
       <div class="section-header">
         <h2>🎟️ HASIL PHOTOSTRIP & ANIMATED GIF</h2>
-        <p>Unduh hasil cetak strip PNG, simpan ke Google Drive, atau download versi GIF bergerak.</p>
+        <p>Unduh hasil cetak strip PNG dengan ilustrasi band, simpan ke Google Drive, atau download GIF.</p>
       </div>
 
       <div class="result-grid">
@@ -822,29 +831,220 @@
     let gifFrameIdx = 0;
     const video = document.getElementById('video');
 
-    // Konfigurasi lengkap semua tema (Band Indie + Studio Classic)
     const TEMPLATE_THEMES = {
-      'dongker-cergam':  { bg: '#0033cc', text: '#ffd60a', accent: '#ffd60a', border: '#ffd60a', badge: '★ CERGAM PUNK • BERTARUH PADA API ★', iconL: '⚡ 🎸', iconR: '🔥 ♫' },
-      'the-adams':       { bg: '#ffbe0b', text: '#1d3557', accent: '#1d3557', border: '#1d3557', badge: '☀ AGTERPLAAS • POWER POP ARCHIVE ☀', iconL: '🎹 ♪', iconR: '✨ 🎸' },
-      'erk-gelap':       { bg: '#1a0505', text: '#f1faee', accent: '#c1121f', border: '#c1121f', badge: '● KAMAR GELAP • SINESTESIA SESSION ●', iconL: '🕯️ ♫', iconR: '🎞️ ♪' },
-      'perunggu-memo':   { bg: '#0f1c2e', text: '#f8f9fa', accent: '#fca311', border: '#fca311', badge: '📋 MEMORANDUM • PULANG KANTOR GIG 📋', iconL: '💼 🎸', iconR: '☕ ♫' },
-      'the-sigit':       { bg: '#12081c', text: '#ff9e00', accent: '#9d4edd', border: '#9d4edd', badge: '👁️ DETOURN • PSYCHEDELIC ROCK 👁️', iconL: '⚡ 🤘', iconR: '🔥 🎸' },
-      'hindia-bayangan': { bg: '#2b2d42', text: '#edf2f4', accent: '#a3b18a', border: '#a3b18a', badge: '🌿 MENARI DENGAN BAYANGAN • LIVE 🌿', iconL: '🎧 ♪', iconR: '🌙 ♫' },
-      'gig-black':       { bg: '#111114', text: '#f1faee', accent: '#e63946', border: '#e63946', badge: '★ BACKSTAGE PASS • SOUNDCHECK ★', iconL: '🎸 ♫', iconR: '♪ 💿' },
-      'vintage-vinyl':   { bg: '#f2e8cf', text: '#2b2d42', accent: '#bc4749', border: '#bc4749', badge: '● ANALOG VINYL • 33⅓ RPM ●', iconL: '💿 ♪', iconR: '♫ 🎷' },
-      'marshall-gold':   { bg: '#1c1917', text: '#ffb703', accent: '#ffb703', border: '#ffb703', badge: '⚡ TUBE AMP • FULL VOLUME STAGE ⚡', iconL: '🔊 🎸', iconR: '⚡ 🤘' },
-      'indie-zine':      { bg: '#f8f9fa', text: '#111111', accent: '#111111', border: '#111111', badge: '✂️ DIY PHOTOCOPY ZINE • ISSUE #01 ✂️', iconL: '✊ 🎸', iconR: '★ ♫' }
+      'dongker-cergam':  { bg: '#0033cc', text: '#ffd60a', accent: '#ffd60a', border: '#ffd60a', badge: '★ CERGAM PUNK • BERTARUH PADA API ★', albumTag: 'ALBUM ART: CERGAM / BALACLAVA PUNK' },
+      'the-adams':       { bg: '#ffbe0b', text: '#1d3557', accent: '#1d3557', border: '#1d3557', badge: '☀ AGTERPLAAS • POWER POP ARCHIVE ☀', albumTag: 'ALBUM ART: AGTERPLAAS RETRO SUN' },
+      'erk-gelap':       { bg: '#1a0505', text: '#f1faee', accent: '#c1121f', border: '#c1121f', badge: '● KAMAR GELAP • SINESTESIA SESSION ●', albumTag: 'ALBUM ART: KAMAR GELAP & SINESTESIA' },
+      'perunggu-memo':   { bg: '#0f1c2e', text: '#f8f9fa', accent: '#fca311', border: '#fca311', badge: '📋 MEMORANDUM • PULANG KANTOR GIG 📋', albumTag: 'ALBUM ART: MEMORANDUM OFFICE STAMP' },
+      'the-sigit':       { bg: '#12081c', text: '#ff9e00', accent: '#9d4edd', border: '#9d4edd', badge: '👁️ DETOURN • PSYCHEDELIC ROCK 👁️', albumTag: 'ALBUM ART: DETOURN ALL-SEEING EYE' },
+      'hindia-bayangan': { bg: '#2b2d42', text: '#edf2f4', accent: '#a3b18a', border: '#a3b18a', badge: '🌿 MENARI DENGAN BAYANGAN • LIVE 🌿', albumTag: 'ALBUM ART: DANCING SHADOWS & MOON' },
+      'gig-black':       { bg: '#111114', text: '#f1faee', accent: '#e63946', border: '#e63946', badge: '★ BACKSTAGE PASS • SOUNDCHECK ★', albumTag: 'LIVE STAGE • FULL BAND SILHOUETTE' },
+      'vintage-vinyl':   { bg: '#f2e8cf', text: '#2b2d42', accent: '#bc4749', border: '#bc4749', badge: '● ANALOG VINYL • 33⅓ RPM ●', albumTag: 'ANALOG RECORD • VINYL PRESSING' },
+      'marshall-gold':   { bg: '#1c1917', text: '#ffb703', accent: '#ffb703', border: '#ffb703', badge: '⚡ TUBE AMP • FULL VOLUME STAGE ⚡', albumTag: 'MARSHALL STACK • HIGH GAIN' },
+      'indie-zine':      { bg: '#f8f9fa', text: '#111111', accent: '#111111', border: '#111111', badge: '✂️ DIY PHOTOCOPY ZINE • ISSUE #01 ✂️', albumTag: 'UNDERGROUND SCENE • DIY ZINE' }
     };
 
+    // Generator ilustrasi album art & siluet band per template (100% bebas CORS & tajam)
+    function drawBandAlbumArtwork(ctx, tpl, x, y, w, h, theme) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
+      ctx.clip();
+
+      // Latar panel artwork
+      ctx.fillStyle = theme.accent;
+      ctx.globalAlpha = 0.14;
+      ctx.fillRect(x, y, w, h);
+      ctx.globalAlpha = 1.0;
+
+      ctx.strokeStyle = theme.accent;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, w, h);
+
+      const midY = y + h * 0.55;
+
+      if (tpl === 'dongker-cergam') {
+        // Balaclava ikonik Dongker + garis komik punk
+        ctx.fillStyle = theme.accent;
+        // Kepala balaclava kiri
+        ctx.beginPath();
+        ctx.arc(x + 48, midY, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = theme.bg;
+        ctx.fillRect(x + 34, midY - 7, 11, 6);
+        ctx.fillRect(x + 51, midY - 7, 11, 6);
+        ctx.beginPath();
+        ctx.arc(x + 48, midY + 9, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Siluet 4 personel punk & gitar di kanan
+        drawBandSilhouettes(ctx, x + w - 165, y + h - 8, 4, theme.accent, true);
+      } 
+      else if (tpl === 'the-adams') {
+        // Sinar matahari power-pop Agterplaas + kacamata retro
+        ctx.strokeStyle = theme.accent;
+        ctx.lineWidth = 2;
+        for (let a = -60; a <= 60; a += 20) {
+          ctx.beginPath();
+          ctx.moveTo(x + 52, y + h);
+          ctx.lineTo(x + 52 + Math.sin(a * Math.PI / 180) * 85, y + h - Math.cos(a * Math.PI / 180) * 85);
+          ctx.stroke();
+        }
+        // Kacamata retro bold
+        ctx.fillStyle = theme.accent;
+        ctx.fillRect(x + 26, midY - 8, 22, 14);
+        ctx.fillRect(x + 56, midY - 8, 22, 14);
+        ctx.fillRect(x + 46, midY - 5, 12, 4);
+
+        drawBandSilhouettes(ctx, x + w - 165, y + h - 8, 4, theme.accent, false);
+      }
+      else if (tpl === 'erk-gelap') {
+        // Roll film Kamar Gelap + Spektrum warna Sinestesia
+        const colors = ['#e63946', '#ffb703', '#2a9d8f', '#457b9d', '#9d4edd'];
+        colors.forEach((col, i) => {
+          ctx.fillStyle = col;
+          ctx.fillRect(x + 20 + i * 16, y + 18, 12, h - 36);
+        });
+        // Siluet penyanyi tunggal & stand mic
+        drawSoloMicSilhouette(ctx, x + w - 95, y + h - 8, theme.accent);
+      }
+      else if (tpl === 'perunggu-memo') {
+        // Stempel MEMORANDUM + siluet trio pulang kantor
+        ctx.save();
+        ctx.translate(x + 78, midY);
+        ctx.rotate(-0.08);
+        ctx.strokeStyle = theme.accent;
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(-56, -16, 112, 32);
+        ctx.fillStyle = theme.accent;
+        ctx.font = 'bold 13px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('MEMORANDUM', 0, 5);
+        ctx.restore();
+
+        drawBandSilhouettes(ctx, x + w - 140, y + h - 8, 3, theme.accent, true);
+      }
+      else if (tpl === 'the-sigit') {
+        // Mata segitiga psikedelik Detourn + 4 personel rock
+        ctx.strokeStyle = theme.accent;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(x + 55, y + 14);
+        ctx.lineTo(x + 25, y + h - 14);
+        ctx.lineTo(x + 85, y + h - 14);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.fillStyle = theme.text;
+        ctx.beginPath();
+        ctx.ellipse(x + 55, midY + 4, 14, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = theme.bg;
+        ctx.beginPath();
+        ctx.arc(x + 55, midY + 4, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawBandSilhouettes(ctx, x + w - 165, y + h - 8, 4, theme.text, true);
+      }
+      else if (tpl === 'hindia-bayangan') {
+        // Fase bulan & dua bayangan menari
+        ctx.fillStyle = theme.accent;
+        ctx.beginPath();
+        ctx.arc(x + 48, midY, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = theme.bg;
+        ctx.beginPath();
+        ctx.arc(x + 56, midY - 4, 15, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawBandSilhouettes(ctx, x + w - 135, y + h - 8, 2, theme.accent, false);
+      }
+      else {
+        // Default Studio / Vinyl / Amp: Piringan hitam + full band
+        ctx.strokeStyle = theme.accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(x + 48, midY, 22, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x + 48, midY, 8, 0, Math.PI * 2);
+        ctx.stroke();
+
+        drawBandSilhouettes(ctx, x + w - 165, y + h - 8, 4, theme.accent, true);
+      }
+
+      // Label kecil nama Album Art di tengah
+      ctx.fillStyle = theme.text;
+      ctx.font = 'bold 10px "Space Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.globalAlpha = 0.85;
+      ctx.fillText(theme.albumTag, x + w / 2, y + 15);
+      ctx.globalAlpha = 1.0;
+
+      ctx.restore();
+    }
+
+    // Menggambar siluet personel band (kepala, bahu, dan gitar)
+    function drawBandSilhouettes(ctx, startX, baseY, count, color, withGuitar) {
+      ctx.fillStyle = color;
+      for (let i = 0; i < count; i++) {
+        const px = startX + i * 36;
+        const headY = baseY - 36 + (i % 2 === 0 ? 0 : 3);
+        // Kepala
+        ctx.beginPath();
+        ctx.arc(px, headY, 7, 0, Math.PI * 2);
+        ctx.fill();
+        // Badan
+        ctx.beginPath();
+        ctx.roundRect(px - 10, headY + 9, 20, 27, 4);
+        ctx.fill();
+        // Neck gitar miring
+        if (withGuitar && (i === 0 || i === count - 1)) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(px - 8, headY + 22);
+          ctx.lineTo(px + 16, headY + 6);
+          ctx.stroke();
+        }
+      }
+    }
+
+    function drawSoloMicSilhouette(ctx, px, baseY, color) {
+      ctx.fillStyle = color;
+      ctx.strokeStyle = color;
+      ctx.beginPath();
+      ctx.arc(px, baseY - 38, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.roundRect(px - 10, baseY - 29, 20, 29, 4);
+      ctx.fill();
+      // Stand mic
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(px + 18, baseY);
+      ctx.lineTo(px + 14, baseY - 34);
+      ctx.stroke();
+    }
+
+    // Generator gambar sampel lokal (SVG Data URL) bebas CORS untuk preview random
+    function makeSamplePose(emoji, label, bgHex) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+        <rect width="100%" height="100%" fill="${bgHex}"/>
+        <circle cx="200" cy="135" r="65" fill="rgba(255,255,255,0.12)"/>
+        <text x="50%" y="50%" font-size="68" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
+        <text x="50%" y="84%" font-family="monospace" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">${label}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
     const sampleBandPhotos = [
-      "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=400&q=80",
-      "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=400&q=80"
+      makeSamplePose("🎸", "POSE 01 • LEAD GUITAR", "#1f2421"),
+      makeSamplePose("🎤", "POSE 02 • VOCAL STAGE", "#2b2d42"),
+      makeSamplePose("🥁", "POSE 03 • DRUM BEAT", "#3d2c2e"),
+      makeSamplePose("🎹", "POSE 04 • SYNTH & KEYS", "#1d3557"),
+      makeSamplePose("🤘", "POSE 05 • CROWD SURF", "#231942"),
+      makeSamplePose("💿", "POSE 06 • VINYL SPIN", "#2f3e46")
     ];
     let currentRandomSet = [];
 
@@ -869,9 +1069,13 @@
         const box = document.getElementById(`preview-${tpl}`);
         if (!box) return;
 
+        const theme = TEMPLATE_THEMES[tpl];
         let imgsHtml = photosToShow.map(src => `<img src="${src}" alt="Preview">`).join('');
         box.innerHTML = `
-          <div class="mini-strip-header">★ BACKSTAGE ★</div>
+          <div class="mini-strip-header">★ ALBUM EDITION ★</div>
+          <div class="mini-band-banner" style="border:1px solid ${theme.accent}; background:rgba(255,255,255,0.08); font-size:0.52rem; font-weight:700; padding:2px;">
+            🎸 ${theme.albumTag.replace('ALBUM ART: ', '')}
+          </div>
           ${imgsHtml}
           <div class="mini-strip-footer">${caption}</div>
         `;
@@ -1030,6 +1234,7 @@
       startGifPlayer();
     }
 
+    // Render Photostrip dengan Banner Ilustrasi Album Art & Siluet Band di bagian atas
     function renderCanvas() {
       if (capturedPhotos.length === 0) return;
       const canvas = document.getElementById('finalCanvas');
@@ -1040,28 +1245,37 @@
       const photoH = 360;
       const padding = 34;
       const gap = 22;
-      const headerH = 44;
-      const footerH = 115;
+      const headerH = 42;
+      const artBannerH = 82; // Area khusus Album Art & Siluet Band
+      const footerH = 110;
 
       canvas.width = photoW + (padding * 2);
-      canvas.height = headerH + (capturedPhotos.length * photoH) + ((capturedPhotos.length - 1) * gap) + footerH;
+      canvas.height = headerH + artBannerH + 18 + (capturedPhotos.length * photoH) + ((capturedPhotos.length - 1) * gap) + footerH;
 
+      // Background utama
       ctx.fillStyle = theme.bg;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+      // Bingkai luar
       ctx.strokeStyle = theme.accent;
       ctx.lineWidth = 4;
       ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
 
+      // Header Teks
       ctx.fillStyle = theme.accent;
       ctx.font = 'bold 13px "Space Mono", monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(theme.badge, canvas.width / 2, 32);
+      ctx.fillText(theme.badge, canvas.width / 2, 31);
+
+      // Gambar Banner Album Art & Siluet Band di atas foto pertama
+      drawBandAlbumArtwork(ctx, selectedTemplate, padding, headerH, photoW, artBannerH, theme);
+
+      const photosStartY = headerH + artBannerH + 18;
 
       capturedPhotos.forEach((src, index) => {
         const img = new Image();
         img.onload = () => {
-          const yPos = headerH + index * (photoH + gap);
+          const yPos = photosStartY + index * (photoH + gap);
           ctx.drawImage(img, padding, yPos, photoW, photoH);
           ctx.strokeStyle = theme.border;
           ctx.lineWidth = 2.5;
@@ -1088,16 +1302,9 @@
       ctx.stroke();
       ctx.restore();
 
-      ctx.fillStyle = theme.accent;
-      ctx.font = '22px sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(theme.iconL, 34, canvas.height - 46);
-      ctx.textAlign = 'right';
-      ctx.fillText(theme.iconR, canvas.width - 34, canvas.height - 46);
-
       const caption = document.getElementById('footerText').value || 'LIVE GIG SESSION';
       ctx.fillStyle = theme.text;
-      ctx.font = 'bold 25px "Bebas Neue", sans-serif';
+      ctx.font = 'bold 26px "Bebas Neue", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(caption.toUpperCase(), canvas.width / 2, canvas.height - 46);
 
