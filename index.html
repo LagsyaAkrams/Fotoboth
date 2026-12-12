@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BACKSTAGE PHOTOBOX • Indie Band Album Art Edition</title>
+  <title>BACKSTAGE PHOTOBOX • Full Art & Band Edition</title>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
   <style>
@@ -355,7 +355,7 @@
       font-size: 1.4rem;
       letter-spacing: 1.5px;
       color: var(--accent-gold);
-      margin: 10px 0 14px;
+      margin: 12px 0 14px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -398,30 +398,45 @@
     }
 
     .mini-strip-preview {
-      width: 136px;
-      padding: 8px;
+      width: 140px;
+      padding: 10px;
       border-radius: 4px;
       margin-bottom: 12px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       border: 2px solid #333;
       box-shadow: 0 8px 18px rgba(0,0,0,0.6);
+      position: relative;
+      overflow: hidden;
     }
+    .mini-pattern-flower {
+      background-color: #fff0f5 !important;
+      background-image: radial-gradient(#ff758f 3px, transparent 3px), radial-gradient(#ffb703 2.5px, transparent 2.5px);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+    }
+    .mini-pattern-doodle {
+      background-color: #faf9f6 !important;
+      background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.06) 0, rgba(0,0,0,0.06) 2px, transparent 2px, transparent 8px);
+    }
+    .mini-pattern-cartoon {
+      background-color: #ffde00 !important;
+      background-image: radial-gradient(#ff2a5f 2.5px, transparent 2.5px);
+      background-size: 12px 12px;
+    }
+
     .mini-strip-header {
       font-size: 0.48rem;
       font-weight: 700;
       letter-spacing: 0.5px;
       text-align: center;
-    }
-    .mini-band-banner {
-      width: 100%;
-      height: 36px;
+      background: rgba(255,255,255,0.85);
+      padding: 2px 4px;
       border-radius: 2px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    }
+    .mini-strip-header.dark-hdr {
+      background: rgba(0,0,0,0.45);
     }
     .mini-strip-preview img {
       width: 100%;
@@ -429,6 +444,8 @@
       object-fit: cover;
       border-radius: 2px;
       display: block;
+      position: relative;
+      z-index: 1;
     }
     .mini-strip-footer {
       border-top: 1px dashed currentColor;
@@ -437,6 +454,11 @@
       font-family: 'Bebas Neue', sans-serif;
       font-size: 0.74rem;
       letter-spacing: 0.8px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 2px;
+    }
+    .mini-strip-footer.dark-ftr {
+      background: rgba(0,0,0,0.45);
     }
 
     .tpl-card strong {
@@ -603,7 +625,7 @@
 
     <div class="nav-links">
       <button class="nav-btn active" onclick="switchPage('page-camera', this)">01. Stage Cam</button>
-      <button class="nav-btn" onclick="switchPage('page-template', this); renderTemplatePreviews();">02. Frame & Band</button>
+      <button class="nav-btn" onclick="switchPage('page-template', this); renderTemplatePreviews();">02. Frame & Art</button>
       <button class="nav-btn" onclick="switchPage('page-result', this); startGifPlayer();">03. Print & GIF</button>
       <button class="nav-btn" onclick="switchPage('page-gallery', this); loadGallery();">04. Gig Archive</button>
     </div>
@@ -614,7 +636,7 @@
     <section id="page-camera" class="page active">
       <div class="section-header">
         <h2>🎸 SOUNDCHECK & STAGE CAMERA</h2>
-        <p>Pilih kamera, jumlah pose & timer, lalu bergaya layaknya sesi foto cover album band kamu.</p>
+        <p>Pilih kamera, jumlah pose & timer, lalu bergaya sebelum memilih frame Full Bunga, Doodle, Cartoon, atau Band.</p>
       </div>
       
       <div class="camera-wrapper">
@@ -661,55 +683,71 @@
       </div>
     </section>
 
-    <!-- HALAMAN 2: TEMPLATE BAND INDIE & ALBUM ART -->
+    <!-- HALAMAN 2: TEMPLATE FULL ART & BAND INDIE -->
     <section id="page-template" class="page">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
         <div class="section-header">
-          <h2>💿 PILIH TEMA ALBUM & BAND INDIE</h2>
-          <p>Setiap bingkai dilengkapi ilustrasi album art & siluet panggung khas masing-masing band.</p>
+          <h2>🎨 PILIH TEMA FRAME (FULL ART & BAND)</h2>
+          <p>Tersedia frame Full Bunga, Full Doodle, Full Cartoon, hingga edisi album band indie.</p>
         </div>
         <button class="btn btn-outline" onclick="shuffleRandomPreviews()">🎲 ACAK POSE PREVIEW</button>
       </div>
 
-      <!-- KATEGORI 1: INDIE BAND EDITION -->
+      <!-- KATEGORI 1: ARTISTIC FULL-PATTERN EDITION -->
+      <div class="tpl-category-title">🌸 ARTISTIC FULL-PATTERN EDITION (FULL BUNGA, DOODLE & CARTOON)</div>
+      <div class="template-grid">
+        <div class="tpl-card selected" onclick="selectTemplate('full-flower', this, 'BLOOMING MEMORIES • 2026')">
+          <div class="mini-strip-preview mini-pattern-flower" style="color:#9d174d; border-color:#ec4899;" id="preview-full-flower"></div>
+          <strong>🌸 FULL BUNGA</strong>
+          <small>Pola bunga warna-warni & daun penuh sekeliling frame</small>
+        </div>
+
+        <div class="tpl-card" onclick="selectTemplate('full-doodle', this, 'DOODLE SKETCHBOOK • 2026')">
+          <div class="mini-strip-preview mini-pattern-doodle" style="color:#111111; border-color:#111111;" id="preview-full-doodle"></div>
+          <strong>✏️ FULL DOODLE</strong>
+          <small>Coretan spidol bintang, smiley, petir & hati penuh</small>
+        </div>
+
+        <div class="tpl-card" onclick="selectTemplate('full-cartoon', this, 'SNAP! POW! POP COMIC')">
+          <div class="mini-strip-preview mini-pattern-cartoon" style="color:#1d3557; border-color:#e63946;" id="preview-full-cartoon"></div>
+          <strong>💥 FULL CARTOON</strong>
+          <small>Komik pop-art kuning, titik halftone & balon kata</small>
+        </div>
+      </div>
+
+      <!-- KATEGORI 2: INDIE BAND EDITION -->
       <div class="tpl-category-title">🔥 INDIE BAND ALBUM ART EDITION</div>
       <div class="template-grid">
-        <!-- 1. DONGKER -->
-        <div class="tpl-card selected" onclick="selectTemplate('dongker-cergam', this, 'DONGKER • CERGAM PUNK')">
+        <div class="tpl-card" onclick="selectTemplate('dongker-cergam', this, 'DONGKER • CERGAM PUNK')">
           <div class="mini-strip-preview" style="background:#0033cc; color:#ffd60a; border-color:#ffd60a;" id="preview-dongker-cergam"></div>
           <strong>DONGKER • CERGAM</strong>
           <small>Balaclava art, komik punk & siluet gitaris</small>
         </div>
 
-        <!-- 2. THE ADAMS -->
         <div class="tpl-card" onclick="selectTemplate('the-adams', this, 'THE ADAMS • AGTERPLAAS')">
           <div class="mini-strip-preview" style="background:#ffbe0b; color:#1d3557; border-color:#1d3557;" id="preview-the-adams"></div>
           <strong>THE ADAMS • AGTERPLAAS</strong>
           <small>Sunburst power-pop, kacamata retro & synth</small>
         </div>
 
-        <!-- 3. EFEK RUMAH KACA -->
         <div class="tpl-card" onclick="selectTemplate('erk-gelap', this, 'EFEK RUMAH KACA • KAMAR GELAP')">
           <div class="mini-strip-preview" style="background:#1a0505; color:#f1faee; border-color:#c1121f;" id="preview-erk-gelap"></div>
           <strong>ERK • KAMAR GELAP</strong>
           <small>Roll film darkroom, spektrum Sinestesia & mic</small>
         </div>
 
-        <!-- 4. PERUNGGU -->
         <div class="tpl-card" onclick="selectTemplate('perunggu-memo', this, 'PERUNGGU • MEMORANDUM')">
           <div class="mini-strip-preview" style="background:#0f1c2e; color:#fca311; border-color:#fca311;" id="preview-perunggu-memo"></div>
           <strong>PERUNGGU • MEMORANDUM</strong>
           <small>Stempel dokumen, dasi kantor & trio panggung</small>
         </div>
 
-        <!-- 5. THE SIGIT -->
         <div class="tpl-card" onclick="selectTemplate('the-sigit', this, 'THE SIGIT • DETOURN')">
           <div class="mini-strip-preview" style="background:#12081c; color:#ff9e00; border-color:#9d4edd;" id="preview-the-sigit"></div>
           <strong>THE SIGIT • DETOURN</strong>
           <small>Mata segitiga psikedelik & formasi 4 personel</small>
         </div>
 
-        <!-- 6. HINDIA -->
         <div class="tpl-card" onclick="selectTemplate('hindia-bayangan', this, 'HINDIA • BAYANGAN')">
           <div class="mini-strip-preview" style="background:#2b2d42; color:#edf2f4; border-color:#a3b18a;" id="preview-hindia-bayangan"></div>
           <strong>HINDIA • BAYANGAN</strong>
@@ -717,7 +755,7 @@
         </div>
       </div>
 
-      <!-- KATEGORI 2: CLASSIC STUDIO & GIG -->
+      <!-- KATEGORI 3: CLASSIC STUDIO & GIG -->
       <div class="tpl-category-title">🎛️ CLASSIC STUDIO & GIG EDITION</div>
       <div class="template-grid">
         <div class="tpl-card" onclick="selectTemplate('gig-black', this, 'BACKSTAGE GIG • 2026')">
@@ -748,9 +786,9 @@
       <div class="caption-box">
         <div style="flex:1; min-width:240px;">
           <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--accent-gold); margin-bottom:6px;">
-            TEKS FOOTER / NAMA BAND / JUDUL GIG:
+            TEKS FOOTER / JUDUL FOTO:
           </label>
-          <input type="text" id="footerText" value="DONGKER • CERGAM PUNK" oninput="renderTemplatePreviews()" style="width:100%;" placeholder="Contoh: BERTARUH PADA API • 2026">
+          <input type="text" id="footerText" value="BLOOMING MEMORIES • 2026" oninput="renderTemplatePreviews()" style="width:100%;" placeholder="Tulis caption foto kamu...">
         </div>
         <div style="align-self:flex-end;">
           <button class="btn btn-gold" onclick="generateResult()">🎛️ MIX & CETAK HASIL + GIF</button>
@@ -762,7 +800,7 @@
     <section id="page-result" class="page">
       <div class="section-header">
         <h2>🎟️ HASIL PHOTOSTRIP & ANIMATED GIF</h2>
-        <p>Unduh hasil cetak strip PNG dengan ilustrasi band, simpan ke Google Drive, atau download GIF.</p>
+        <p>Unduh hasil cetak strip PNG, simpan ke Google Drive, atau download versi GIF bergerak.</p>
       </div>
 
       <div class="result-grid">
@@ -821,37 +859,199 @@
   </main>
 
   <script>
-    // GANTI INI DENGAN URL WEB APP (/exec) DARI GOOGLE APPS SCRIPT KAMU
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbweimzBI9Q3_6o1WnqklMYOMpTiSf_rTXVnlILafVVXVhNCmqk0OF_MXZ1F28o5ouZv/exec";
+    // URL Web App Google Apps Script kamu sudah terpasang otomatis
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyjMqP61LACSKC7_nyLLH_eS26VvSeGEdIJJRgVwZg9BR3eD69pukI64rpX64fJr23K/exec";
 
     let capturedPhotos = [];
-    let selectedTemplate = 'dongker-cergam';
+    let selectedTemplate = 'full-flower';
     let currentStream = null;
     let gifLoopTimer = null;
     let gifFrameIdx = 0;
     const video = document.getElementById('video');
 
     const TEMPLATE_THEMES = {
+      'full-flower':     { bg: '#fff0f5', text: '#831843', accent: '#db2777', border: '#ec4899', badge: '🌸 FULL BLOOM • FLORAL GARDEN EDITION 🌸', albumTag: 'FULL FLORAL PATTERN', isFullPattern: true, lightBg: true },
+      'full-doodle':     { bg: '#faf9f6', text: '#111111', accent: '#111111', border: '#111111', badge: '✏️ HAND-DRAWN DOODLE SKETCHBOOK ✏️', albumTag: 'FULL DOODLE PATTERN', isFullPattern: true, lightBg: true },
+      'full-cartoon':    { bg: '#ffde00', text: '#1d3557', accent: '#e63946', border: '#1d3557', badge: '💥 POP ART COMIC • CARTOON EDITION 💥', albumTag: 'FULL CARTOON POP ART', isFullPattern: true, lightBg: true },
       'dongker-cergam':  { bg: '#0033cc', text: '#ffd60a', accent: '#ffd60a', border: '#ffd60a', badge: '★ CERGAM PUNK • BERTARUH PADA API ★', albumTag: 'ALBUM ART: CERGAM / BALACLAVA PUNK' },
-      'the-adams':       { bg: '#ffbe0b', text: '#1d3557', accent: '#1d3557', border: '#1d3557', badge: '☀ AGTERPLAAS • POWER POP ARCHIVE ☀', albumTag: 'ALBUM ART: AGTERPLAAS RETRO SUN' },
+      'the-adams':       { bg: '#ffbe0b', text: '#1d3557', accent: '#1d3557', border: '#1d3557', badge: '☀ AGTERPLAAS • POWER POP ARCHIVE ☀', albumTag: 'ALBUM ART: AGTERPLAAS RETRO SUN', lightBg: true },
       'erk-gelap':       { bg: '#1a0505', text: '#f1faee', accent: '#c1121f', border: '#c1121f', badge: '● KAMAR GELAP • SINESTESIA SESSION ●', albumTag: 'ALBUM ART: KAMAR GELAP & SINESTESIA' },
       'perunggu-memo':   { bg: '#0f1c2e', text: '#f8f9fa', accent: '#fca311', border: '#fca311', badge: '📋 MEMORANDUM • PULANG KANTOR GIG 📋', albumTag: 'ALBUM ART: MEMORANDUM OFFICE STAMP' },
       'the-sigit':       { bg: '#12081c', text: '#ff9e00', accent: '#9d4edd', border: '#9d4edd', badge: '👁️ DETOURN • PSYCHEDELIC ROCK 👁️', albumTag: 'ALBUM ART: DETOURN ALL-SEEING EYE' },
       'hindia-bayangan': { bg: '#2b2d42', text: '#edf2f4', accent: '#a3b18a', border: '#a3b18a', badge: '🌿 MENARI DENGAN BAYANGAN • LIVE 🌿', albumTag: 'ALBUM ART: DANCING SHADOWS & MOON' },
       'gig-black':       { bg: '#111114', text: '#f1faee', accent: '#e63946', border: '#e63946', badge: '★ BACKSTAGE PASS • SOUNDCHECK ★', albumTag: 'LIVE STAGE • FULL BAND SILHOUETTE' },
-      'vintage-vinyl':   { bg: '#f2e8cf', text: '#2b2d42', accent: '#bc4749', border: '#bc4749', badge: '● ANALOG VINYL • 33⅓ RPM ●', albumTag: 'ANALOG RECORD • VINYL PRESSING' },
+      'vintage-vinyl':   { bg: '#f2e8cf', text: '#2b2d42', accent: '#bc4749', border: '#bc4749', badge: '● ANALOG VINYL • 33⅓ RPM ●', albumTag: 'ANALOG RECORD • VINYL PRESSING', lightBg: true },
       'marshall-gold':   { bg: '#1c1917', text: '#ffb703', accent: '#ffb703', border: '#ffb703', badge: '⚡ TUBE AMP • FULL VOLUME STAGE ⚡', albumTag: 'MARSHALL STACK • HIGH GAIN' },
-      'indie-zine':      { bg: '#f8f9fa', text: '#111111', accent: '#111111', border: '#111111', badge: '✂️ DIY PHOTOCOPY ZINE • ISSUE #01 ✂️', albumTag: 'UNDERGROUND SCENE • DIY ZINE' }
+      'indie-zine':      { bg: '#f8f9fa', text: '#111111', accent: '#111111', border: '#111111', badge: '✂️ DIY PHOTOCOPY ZINE • ISSUE #01 ✂️', albumTag: 'UNDERGROUND SCENE • DIY ZINE', lightBg: true }
     };
 
-    // Generator ilustrasi album art & siluet band per template (100% bebas CORS & tajam)
+    function drawFullBackgroundPattern(ctx, tpl, w, h) {
+      if (tpl === 'full-flower') {
+        const petalColors = ['#ff758f', '#ff8fa3', '#ffb703', '#c77dff', '#fb6f92', '#ff4d6d'];
+        const leafColor = '#40916c';
+        let idx = 0;
+
+        for (let y = 24; y < h; y += 54) {
+          for (let x = 24; x < w; x += 56) {
+            const ox = x + ((y / 54) % 2 === 0 ? 0 : 26);
+            const oy = y + (idx % 3) * 4 - 4;
+            const color = petalColors[idx % petalColors.length];
+            const radius = (idx % 2 === 0) ? 14 : 11;
+
+            ctx.fillStyle = leafColor;
+            ctx.beginPath();
+            ctx.ellipse(ox + 11, oy + 9, 8, 4, Math.PI / 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(ox - 11, oy - 8, 7, 3.5, Math.PI / 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = color;
+            for (let p = 0; p < 5; p++) {
+              const angle = (p * 2 * Math.PI) / 5;
+              const px = ox + Math.cos(angle) * (radius * 0.65);
+              const py = oy + Math.sin(angle) * (radius * 0.65);
+              ctx.beginPath();
+              ctx.arc(px, py, radius * 0.55, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            ctx.fillStyle = '#ffd166';
+            ctx.beginPath();
+            ctx.arc(ox, oy, radius * 0.35, 0, Math.PI * 2);
+            ctx.fill();
+
+            idx++;
+          }
+        }
+      } 
+      else if (tpl === 'full-doodle') {
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        let idx = 0;
+
+        for (let y = 26; y < h; y += 56) {
+          for (let x = 26; x < w; x += 58) {
+            const ox = x + ((y / 56) % 2 === 0 ? 0 : 24);
+            const oy = y;
+            const kind = idx % 5;
+
+            ctx.save();
+            ctx.translate(ox, oy);
+            ctx.rotate(((idx % 4) - 1.5) * 0.25);
+
+            if (kind === 0) {
+              drawStarOutline(ctx, 0, 0, 5, 13, 6);
+            } else if (kind === 1) {
+              ctx.beginPath();
+              ctx.arc(0, 0, 12, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(-4, -3, 1.5, 0, Math.PI * 2);
+              ctx.arc(4, -3, 1.5, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(0, 1, 6, 0.2, Math.PI - 0.2);
+              ctx.stroke();
+            } else if (kind === 2) {
+              ctx.beginPath();
+              ctx.moveTo(2, -13);
+              ctx.lineTo(-7, 1);
+              ctx.lineTo(0, 1);
+              ctx.lineTo(-3, 13);
+              ctx.lineTo(7, -1);
+              ctx.lineTo(0, -1);
+              ctx.closePath();
+              ctx.stroke();
+            } else if (kind === 3) {
+              ctx.beginPath();
+              ctx.moveTo(0, 9);
+              ctx.bezierCurveTo(-14, -2, -7, -14, 0, -5);
+              ctx.bezierCurveTo(7, -14, 14, -2, 0, 9);
+              ctx.stroke();
+            } else {
+              ctx.beginPath();
+              for (let a = 0; a < 14; a += 0.5) {
+                const r = a * 0.9;
+                const sx = Math.cos(a) * r;
+                const sy = Math.sin(a) * r;
+                if (a === 0) ctx.moveTo(sx, sy);
+                else ctx.lineTo(sx, sy);
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
+            idx++;
+          }
+        }
+      } 
+      else if (tpl === 'full-cartoon') {
+        for (let y = 16; y < h; y += 26) {
+          for (let x = 16; x < w; x += 26) {
+            ctx.fillStyle = ((x + y) % 52 === 0) ? '#ff2a5f' : '#2563eb';
+            ctx.beginPath();
+            ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        const words = ['SNAP!', 'POW!', 'COOL!', 'BOOM!', 'YAY!', 'WOW!'];
+        let wIdx = 0;
+        for (let y = 65; y < h - 40; y += 155) {
+          drawCartoonBadge(ctx, 24, y, words[wIdx % words.length], '#ffffff', '#e63946');
+          drawCartoonBadge(ctx, w - 24, y + 65, words[(wIdx + 1) % words.length], '#38bdf8', '#1d3557');
+          wIdx += 2;
+        }
+      }
+    }
+
+    function drawStarOutline(ctx, cx, cy, spikes, outerR, innerR) {
+      let rot = Math.PI / 2 * 3;
+      let step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+        rot += step;
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    function drawCartoonBadge(ctx, cx, cy, word, fillCol, textCol) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.18);
+      ctx.fillStyle = '#111111';
+      ctx.beginPath();
+      ctx.ellipse(3, 3, 26, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = fillCol;
+      ctx.strokeStyle = '#111111';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 26, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = textCol;
+      ctx.font = 'bold 12px "Bebas Neue", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(word, 0, 4);
+      ctx.restore();
+    }
+
     function drawBandAlbumArtwork(ctx, tpl, x, y, w, h, theme) {
       ctx.save();
       ctx.beginPath();
       ctx.rect(x, y, w, h);
       ctx.clip();
 
-      // Latar panel artwork
       ctx.fillStyle = theme.accent;
       ctx.globalAlpha = 0.14;
       ctx.fillRect(x, y, w, h);
@@ -864,9 +1064,7 @@
       const midY = y + h * 0.55;
 
       if (tpl === 'dongker-cergam') {
-        // Balaclava ikonik Dongker + garis komik punk
         ctx.fillStyle = theme.accent;
-        // Kepala balaclava kiri
         ctx.beginPath();
         ctx.arc(x + 48, midY, 22, 0, Math.PI * 2);
         ctx.fill();
@@ -876,12 +1074,8 @@
         ctx.beginPath();
         ctx.arc(x + 48, midY + 9, 6, 0, Math.PI * 2);
         ctx.fill();
-
-        // Siluet 4 personel punk & gitar di kanan
         drawBandSilhouettes(ctx, x + w - 165, y + h - 8, 4, theme.accent, true);
-      } 
-      else if (tpl === 'the-adams') {
-        // Sinar matahari power-pop Agterplaas + kacamata retro
+      } else if (tpl === 'the-adams') {
         ctx.strokeStyle = theme.accent;
         ctx.lineWidth = 2;
         for (let a = -60; a <= 60; a += 20) {
@@ -890,26 +1084,19 @@
           ctx.lineTo(x + 52 + Math.sin(a * Math.PI / 180) * 85, y + h - Math.cos(a * Math.PI / 180) * 85);
           ctx.stroke();
         }
-        // Kacamata retro bold
         ctx.fillStyle = theme.accent;
         ctx.fillRect(x + 26, midY - 8, 22, 14);
         ctx.fillRect(x + 56, midY - 8, 22, 14);
         ctx.fillRect(x + 46, midY - 5, 12, 4);
-
         drawBandSilhouettes(ctx, x + w - 165, y + h - 8, 4, theme.accent, false);
-      }
-      else if (tpl === 'erk-gelap') {
-        // Roll film Kamar Gelap + Spektrum warna Sinestesia
+      } else if (tpl === 'erk-gelap') {
         const colors = ['#e63946', '#ffb703', '#2a9d8f', '#457b9d', '#9d4edd'];
         colors.forEach((col, i) => {
           ctx.fillStyle = col;
           ctx.fillRect(x + 20 + i * 16, y + 18, 12, h - 36);
         });
-        // Siluet penyanyi tunggal & stand mic
         drawSoloMicSilhouette(ctx, x + w - 95, y + h - 8, theme.accent);
-      }
-      else if (tpl === 'perunggu-memo') {
-        // Stempel MEMORANDUM + siluet trio pulang kantor
+      } else if (tpl === 'perunggu-memo') {
         ctx.save();
         ctx.translate(x + 78, midY);
         ctx.rotate(-0.08);
@@ -921,11 +1108,8 @@
         ctx.textAlign = 'center';
         ctx.fillText('MEMORANDUM', 0, 5);
         ctx.restore();
-
         drawBandSilhouettes(ctx, x + w - 140, y + h - 8, 3, theme.accent, true);
-      }
-      else if (tpl === 'the-sigit') {
-        // Mata segitiga psikedelik Detourn + 4 personel rock
+      } else if (tpl === 'the-sigit') {
         ctx.strokeStyle = theme.accent;
         ctx.lineWidth = 2.5;
         ctx.beginPath();
@@ -934,7 +1118,6 @@
         ctx.lineTo(x + 85, y + h - 14);
         ctx.closePath();
         ctx.stroke();
-
         ctx.fillStyle = theme.text;
         ctx.beginPath();
         ctx.ellipse(x + 55, midY + 4, 14, 8, 0, 0, Math.PI * 2);
@@ -943,11 +1126,8 @@
         ctx.beginPath();
         ctx.arc(x + 55, midY + 4, 4, 0, Math.PI * 2);
         ctx.fill();
-
         drawBandSilhouettes(ctx, x + w - 165, y + h - 8, 4, theme.text, true);
-      }
-      else if (tpl === 'hindia-bayangan') {
-        // Fase bulan & dua bayangan menari
+      } else if (tpl === 'hindia-bayangan') {
         ctx.fillStyle = theme.accent;
         ctx.beginPath();
         ctx.arc(x + 48, midY, 18, 0, Math.PI * 2);
@@ -956,11 +1136,8 @@
         ctx.beginPath();
         ctx.arc(x + 56, midY - 4, 15, 0, Math.PI * 2);
         ctx.fill();
-
         drawBandSilhouettes(ctx, x + w - 135, y + h - 8, 2, theme.accent, false);
-      }
-      else {
-        // Default Studio / Vinyl / Amp: Piringan hitam + full band
+      } else {
         ctx.strokeStyle = theme.accent;
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -969,11 +1146,9 @@
         ctx.beginPath();
         ctx.arc(x + 48, midY, 8, 0, Math.PI * 2);
         ctx.stroke();
-
         drawBandSilhouettes(ctx, x + w - 165, y + h - 8, 4, theme.accent, true);
       }
 
-      // Label kecil nama Album Art di tengah
       ctx.fillStyle = theme.text;
       ctx.font = 'bold 10px "Space Mono", monospace';
       ctx.textAlign = 'center';
@@ -984,21 +1159,17 @@
       ctx.restore();
     }
 
-    // Menggambar siluet personel band (kepala, bahu, dan gitar)
     function drawBandSilhouettes(ctx, startX, baseY, count, color, withGuitar) {
       ctx.fillStyle = color;
       for (let i = 0; i < count; i++) {
         const px = startX + i * 36;
         const headY = baseY - 36 + (i % 2 === 0 ? 0 : 3);
-        // Kepala
         ctx.beginPath();
         ctx.arc(px, headY, 7, 0, Math.PI * 2);
         ctx.fill();
-        // Badan
         ctx.beginPath();
         ctx.roundRect(px - 10, headY + 9, 20, 27, 4);
         ctx.fill();
-        // Neck gitar miring
         if (withGuitar && (i === 0 || i === count - 1)) {
           ctx.strokeStyle = color;
           ctx.lineWidth = 3;
@@ -1019,7 +1190,6 @@
       ctx.beginPath();
       ctx.roundRect(px - 10, baseY - 29, 20, 29, 4);
       ctx.fill();
-      // Stand mic
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.moveTo(px + 18, baseY);
@@ -1027,7 +1197,6 @@
       ctx.stroke();
     }
 
-    // Generator gambar sampel lokal (SVG Data URL) bebas CORS untuk preview random
     function makeSamplePose(emoji, label, bgHex) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">
         <rect width="100%" height="100%" fill="${bgHex}"/>
@@ -1039,12 +1208,12 @@
     }
 
     const sampleBandPhotos = [
-      makeSamplePose("🎸", "POSE 01 • LEAD GUITAR", "#1f2421"),
-      makeSamplePose("🎤", "POSE 02 • VOCAL STAGE", "#2b2d42"),
-      makeSamplePose("🥁", "POSE 03 • DRUM BEAT", "#3d2c2e"),
-      makeSamplePose("🎹", "POSE 04 • SYNTH & KEYS", "#1d3557"),
-      makeSamplePose("🤘", "POSE 05 • CROWD SURF", "#231942"),
-      makeSamplePose("💿", "POSE 06 • VINYL SPIN", "#2f3e46")
+      makeSamplePose("🌸", "POSE 01 • BLOOM SMILE", "#9d174d"),
+      makeSamplePose("✌️", "POSE 02 • PEACE SIGN", "#1d3557"),
+      makeSamplePose("🎸", "POSE 03 • STAGE ROCK", "#1f2421"),
+      makeSamplePose("😎", "POSE 04 • COOL POSE", "#3d2c2e"),
+      makeSamplePose("🤘", "POSE 05 • CROWD VIBE", "#231942"),
+      makeSamplePose("✨", "POSE 06 • MAIN CHARACTER", "#2f3e46")
     ];
     let currentRandomSet = [];
 
@@ -1063,7 +1232,7 @@
         ? capturedPhotos.slice(0, 3) 
         : currentRandomSet;
 
-      const caption = (document.getElementById('footerText').value || 'LIVE GIG • 2026').toUpperCase();
+      const caption = (document.getElementById('footerText').value || 'BLOOMING MEMORIES • 2026').toUpperCase();
 
       Object.keys(TEMPLATE_THEMES).forEach(tpl => {
         const box = document.getElementById(`preview-${tpl}`);
@@ -1071,13 +1240,13 @@
 
         const theme = TEMPLATE_THEMES[tpl];
         let imgsHtml = photosToShow.map(src => `<img src="${src}" alt="Preview">`).join('');
+        const hdrClass = theme.lightBg ? 'mini-strip-header' : 'mini-strip-header dark-hdr';
+        const ftrClass = theme.lightBg ? 'mini-strip-footer' : 'mini-strip-footer dark-ftr';
+
         box.innerHTML = `
-          <div class="mini-strip-header">★ ALBUM EDITION ★</div>
-          <div class="mini-band-banner" style="border:1px solid ${theme.accent}; background:rgba(255,255,255,0.08); font-size:0.52rem; font-weight:700; padding:2px;">
-            🎸 ${theme.albumTag.replace('ALBUM ART: ', '')}
-          </div>
+          <div class="${hdrClass}">★ ${theme.albumTag.replace('ALBUM ART: ', '')} ★</div>
           ${imgsHtml}
-          <div class="mini-strip-footer">${caption}</div>
+          <div class="${ftrClass}">${caption}</div>
         `;
       });
     }
@@ -1234,94 +1403,98 @@
       startGifPlayer();
     }
 
-    // Render Photostrip dengan Banner Ilustrasi Album Art & Siluet Band di bagian atas
     function renderCanvas() {
       if (capturedPhotos.length === 0) return;
       const canvas = document.getElementById('finalCanvas');
       const ctx = canvas.getContext('2d');
-      const theme = TEMPLATE_THEMES[selectedTemplate] || TEMPLATE_THEMES['dongker-cergam'];
+      const theme = TEMPLATE_THEMES[selectedTemplate] || TEMPLATE_THEMES['full-flower'];
 
       const photoW = 480;
       const photoH = 360;
-      const padding = 34;
-      const gap = 22;
-      const headerH = 42;
-      const artBannerH = 82; // Area khusus Album Art & Siluet Band
-      const footerH = 110;
+      const padding = 38;
+      const gap = 24;
+      const headerH = 48;
+      const artBannerH = theme.isFullPattern ? 0 : 82;
+      const footerH = 114;
 
       canvas.width = photoW + (padding * 2);
-      canvas.height = headerH + artBannerH + 18 + (capturedPhotos.length * photoH) + ((capturedPhotos.length - 1) * gap) + footerH;
+      canvas.height = headerH + (theme.isFullPattern ? 0 : artBannerH + 18) + (capturedPhotos.length * photoH) + ((capturedPhotos.length - 1) * gap) + footerH;
 
-      // Background utama
       ctx.fillStyle = theme.bg;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Bingkai luar
+      if (theme.isFullPattern) {
+        drawFullBackgroundPattern(ctx, selectedTemplate, canvas.width, canvas.height);
+      }
+
       ctx.strokeStyle = theme.accent;
-      ctx.lineWidth = 4;
+      ctx.lineWidth = selectedTemplate === 'full-cartoon' ? 6 : 4;
       ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
 
-      // Header Teks
+      ctx.fillStyle = theme.lightBg ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.65)';
+      ctx.fillRect(padding, 16, photoW, 24);
       ctx.fillStyle = theme.accent;
       ctx.font = 'bold 13px "Space Mono", monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(theme.badge, canvas.width / 2, 31);
+      ctx.fillText(theme.badge, canvas.width / 2, 33);
 
-      // Gambar Banner Album Art & Siluet Band di atas foto pertama
-      drawBandAlbumArtwork(ctx, selectedTemplate, padding, headerH, photoW, artBannerH, theme);
+      if (!theme.isFullPattern) {
+        drawBandAlbumArtwork(ctx, selectedTemplate, padding, headerH, photoW, artBannerH, theme);
+      }
 
-      const photosStartY = headerH + artBannerH + 18;
+      const photosStartY = headerH + (theme.isFullPattern ? 8 : artBannerH + 18);
 
       capturedPhotos.forEach((src, index) => {
         const img = new Image();
         img.onload = () => {
           const yPos = photosStartY + index * (photoH + gap);
+
+          if (selectedTemplate === 'full-cartoon') {
+            ctx.fillStyle = '#111111';
+            ctx.fillRect(padding + 7, yPos + 7, photoW, photoH);
+          }
+
           ctx.drawImage(img, padding, yPos, photoW, photoH);
           ctx.strokeStyle = theme.border;
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = selectedTemplate === 'full-cartoon' ? 4 : 3;
           ctx.strokeRect(padding, yPos, photoW, photoH);
 
           ctx.fillStyle = theme.accent;
-          ctx.fillRect(padding, yPos, 68, 22);
+          ctx.fillRect(padding, yPos, 74, 24);
           ctx.fillStyle = (selectedTemplate === 'dongker-cergam' || selectedTemplate === 'marshall-gold' || selectedTemplate === 'perunggu-memo' || selectedTemplate === 'hindia-bayangan') ? '#111111' : '#ffffff';
           ctx.font = 'bold 11px "Space Mono", monospace';
           ctx.textAlign = 'left';
-          ctx.fillText(`TRK 0${index + 1}`, padding + 8, yPos + 15);
+          ctx.fillText(`POSE 0${index + 1}`, padding + 8, yPos + 16);
         };
         img.src = src;
       });
 
-      const footerStartY = canvas.height - footerH + 15;
-      ctx.save();
-      ctx.setLineDash([8, 6]);
+      const footerBoxY = canvas.height - footerH + 16;
+      ctx.fillStyle = theme.lightBg ? 'rgba(255,255,255,0.94)' : 'rgba(15,15,20,0.85)';
+      ctx.fillRect(padding, footerBoxY, photoW, footerH - 32);
       ctx.strokeStyle = theme.accent;
       ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(22, footerStartY);
-      ctx.lineTo(canvas.width - 22, footerStartY);
-      ctx.stroke();
-      ctx.restore();
+      ctx.strokeRect(padding, footerBoxY, photoW, footerH - 32);
 
-      const caption = document.getElementById('footerText').value || 'LIVE GIG SESSION';
+      const caption = document.getElementById('footerText').value || 'BLOOMING MEMORIES • 2026';
       ctx.fillStyle = theme.text;
       ctx.font = 'bold 26px "Bebas Neue", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(caption.toUpperCase(), canvas.width / 2, canvas.height - 46);
+      ctx.fillText(caption.toUpperCase(), canvas.width / 2, footerBoxY + 36);
 
       const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
       ctx.font = '12px "Space Mono", monospace';
-      ctx.globalAlpha = 0.8;
-      ctx.fillText(`RECORDED ON ${today.toUpperCase()}`, canvas.width / 2, canvas.height - 24);
+      ctx.globalAlpha = 0.85;
+      ctx.fillText(`CAPTURED ON ${today.toUpperCase()}`, canvas.width / 2, footerBoxY + 60);
       ctx.globalAlpha = 1.0;
     }
 
-    // ANIMATED GIF PLAYER & EXPORT (.GIF)
     function startGifPlayer() {
       if (gifLoopTimer) clearInterval(gifLoopTimer);
       const frames = capturedPhotos.length > 0 ? capturedPhotos : currentRandomSet;
       if (!frames || frames.length === 0) return;
 
-      const theme = TEMPLATE_THEMES[selectedTemplate] || TEMPLATE_THEMES['dongker-cergam'];
+      const theme = TEMPLATE_THEMES[selectedTemplate] || TEMPLATE_THEMES['full-flower'];
       document.getElementById('gifFrameBox').style.borderColor = theme.accent;
 
       const imgEl = document.getElementById('gifLiveImg');
@@ -1371,7 +1544,7 @@
           workerScript: workerUrl
         });
 
-        const theme = TEMPLATE_THEMES[selectedTemplate] || TEMPLATE_THEMES['dongker-cergam'];
+        const theme = TEMPLATE_THEMES[selectedTemplate] || TEMPLATE_THEMES['full-flower'];
         const caption = (document.getElementById('footerText').value || 'BACKSTAGE BOOTH').toUpperCase();
 
         for (let i = 0; i < frames.length; i++) {
@@ -1383,7 +1556,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `Backstage_Boomerang_${Date.now()}.gif`;
+          a.download = `Photobox_Boomerang_${Date.now()}.gif`;
           a.click();
 
           btn.disabled = false;
@@ -1423,7 +1596,7 @@
           ctx.fillStyle = theme.text;
           ctx.font = 'bold 14px "Space Mono", monospace';
           ctx.textAlign = 'left';
-          ctx.fillText(`🎸 ${caption}`, 20, c.height - 19);
+          ctx.fillText(`✨ ${caption}`, 20, c.height - 19);
 
           ctx.fillStyle = theme.accent;
           ctx.textAlign = 'right';
@@ -1438,17 +1611,12 @@
     function downloadImage() {
       const canvas = document.getElementById('finalCanvas');
       const link = document.createElement('a');
-      link.download = `Backstage_Photobox_${Date.now()}.png`;
+      link.download = `Photobox_Strip_${Date.now()}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
     }
 
     async function uploadToDrive() {
-      if (!APPS_SCRIPT_URL.startsWith('http')) {
-        alert("Isi dulu APPS_SCRIPT_URL dengan link Web App (/exec) dari Google Apps Script!");
-        return;
-      }
-
       const canvas = document.getElementById('finalCanvas');
       const dataUrl = canvas.toDataURL('image/png');
       const title = document.getElementById('footerText').value;
@@ -1482,7 +1650,6 @@
     async function loadGallery() {
       const grid = document.getElementById('galleryGrid');
       const loader = document.getElementById('galleryLoader');
-      if (!APPS_SCRIPT_URL.startsWith('http')) return;
 
       grid.innerHTML = '';
       loader.style.display = 'block';
