@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BACKSTAGE SCRAPBOOK • HD Photobox & GIF Studio</title>
+  <title>BACKSTAGE SCRAPBOOK • HD Photobox, QR & Email Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
 
   <div id="toastBox"></div>
 
-  <!-- NAVBAR -->
   <nav class="navbar">
     <div class="brand">
       <div class="brand-badge">REC</div>
@@ -23,7 +23,7 @@
     <div class="nav-links">
       <button class="nav-btn active" data-page="page-camera">01. Kamera HD</button>
       <button class="nav-btn" data-page="page-template">02. Template (10)</button>
-      <button class="nav-btn" data-page="page-result">03. Hasil & GIF</button>
+      <button class="nav-btn" data-page="page-result">03. Hasil, QR & Email</button>
       <button class="nav-btn" data-page="page-gallery">04. Riwayat Drive</button>
     </div>
   </nav>
@@ -33,7 +33,7 @@
     <section id="page-camera" class="page active">
       <div class="section-header">
         <h2>🎬 STUDIO KAMERA HD & AUTO-ARCHIVE</h2>
-        <p>Resolusi Full HD tajam. Setelah jepretan selesai, Photostrip, GIF, dan seluruh foto satuan otomatis tersimpan ke Google Drive.</p>
+        <p>Resolusi Full HD tajam. Setelah selesai, Photostrip, GIF, & foto mentah otomatis tersimpan ke folder Drive khusus untuk di-scan QR.</p>
       </div>
 
       <div class="camera-layout">
@@ -83,12 +83,12 @@
       </div>
     </section>
 
-    <!-- HALAMAN 2: 10 TEMPLATE DETAIL -->
+    <!-- HALAMAN 2: 10 TEMPLATE -->
     <section id="page-template" class="page">
       <div class="header-row">
         <div class="section-header">
           <h2>🖼️ PILIH TEMPLATE (10 DESAIN SCRAPBOOK & EDITORIAL)</h2>
-          <p>Setiap template dirender dengan detail stiker, tekstur, sobekan koran, dan tipografi sesuai referensi.</p>
+          <p>Setiap template dirender dalam resolusi tinggi (2K+ HD) dengan detail ornamen berlapis.</p>
         </div>
         <button id="shuffleBtn" class="btn btn-outline">🎲 ACAK POSE PREVIEW</button>
       </div>
@@ -100,18 +100,19 @@
           <label for="footerText">TEKS FOOTER / CAPTION CUSTOM:</label>
           <input type="text" id="footerText" value="ABOUT YOU • THE 1975" placeholder="Tulis caption foto kamu...">
         </div>
-        <button id="renderResultBtn" class="btn btn-gold">🎛️ RENDER HASIL HD + GIF</button>
+        <button id="renderResultBtn" class="btn btn-gold">🎛️ RENDER HASIL, QR & EMAIL</button>
       </div>
     </section>
 
-    <!-- HALAMAN 3: HASIL & GIF -->
+    <!-- HALAMAN 3: HASIL, QR CODE & KIRIM EMAIL -->
     <section id="page-result" class="page">
       <div class="section-header">
-        <h2>🎟️ HASIL PHOTOSTRIP HD, BOOMERANG GIF & FOTO MENTAH</h2>
-        <p>Semua file otomatis di-backup ke Google Drive. Kamu juga bisa mengunduh Photostrip, GIF, atau seluruh foto satuan di sini.</p>
+        <h2>🎟️ HASIL PHOTOSTRIP HD, SCAN QR & KIRIM EMAIL</h2>
+        <p>Scan QR Code pakai HP untuk download langsung dari device lain, atau kirim hasil lengkapnya ke email.</p>
       </div>
 
       <div class="result-layout">
+        <!-- KOLOM KIRI: PHOTOSTRIP -->
         <div class="glass-panel result-box">
           <h3>🖼️ PHOTOSTRIP PRINT (HD PNG)</h3>
           <div class="canvas-stage">
@@ -120,12 +121,36 @@
           <div class="btn-cluster">
             <button id="dlStripBtn" class="btn btn-gold">⬇️ DOWNLOAD PHOTOSTRIP</button>
             <button id="dlAllRawBtn" class="btn btn-outline">📦 DOWNLOAD SEMUA FOTO</button>
-            <button id="saveDriveBtn" class="btn btn-primary">☁️ BACKUP ULANG DRIVE</button>
+            <button id="saveDriveBtn" class="btn btn-primary">☁️ SYNC ULANG DRIVE</button>
           </div>
           <div id="statusMsg" class="feedback-text"></div>
         </div>
 
+        <!-- KOLOM KANAN: QR SCAN + EMAIL + GIF + RAW -->
         <div class="result-side-col">
+          <!-- KARTU QR SCAN & EMAIL SHARE -->
+          <div class="glass-panel result-box">
+            <h3>📲 SCAN QR CODE & KIRIM KE EMAIL</h3>
+            <div class="share-split">
+              <div class="qr-card">
+                <div id="qrCodeBox" class="qr-box">
+                  <span class="qr-placeholder">Menunggu sesi foto...</span>
+                </div>
+                <span class="qr-caption">Scan kamera HP untuk unduh semua foto & GIF</span>
+                <a id="openDriveLink" href="#" target="_blank" class="btn btn-outline btn-sm hidden">🔗 BUKA LINK DRIVE</a>
+              </div>
+
+              <div class="email-card">
+                <label for="recipientEmail">KIRIM HASIL KE ALAMAT EMAIL:</label>
+                <p class="email-hint">Mengirimkan Photostrip HD, Animated GIF, & link unduhan semua foto satuan langsung ke inbox.</p>
+                <input type="email" id="recipientEmail" placeholder="contoh: nama@gmail.com">
+                <button id="sendEmailBtn" class="btn btn-primary">✉️ KIRIM KE EMAIL</button>
+                <div id="emailStatusMsg" class="feedback-text"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KARTU GIF -->
           <div class="glass-panel result-box">
             <h3>🎞️ LIVE BOOMERANG GIF</h3>
             <div class="gif-showcase" id="gifFrameBox">
@@ -148,6 +173,7 @@
             <div id="gifStatusMsg" class="feedback-text"></div>
           </div>
 
+          <!-- KARTU FOTO SATUAN -->
           <div class="glass-panel result-box">
             <h3>📷 SEMUA FOTO SATUAN (RAW HD)</h3>
             <div class="raw-grid" id="rawPhotosGrid"></div>
