@@ -2,6 +2,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyjMqP61LACSKC7
 
 let capturedPhotos = [];
 let selectedTemplate = 'about-you';
+let selectedFilterId = 'normal';
 let currentStream = null;
 let gifLoopTimer = null;
 let gifFrameIdx = 0;
@@ -10,6 +11,161 @@ let currentSessionFolderId = null;
 let currentSessionFolderUrl = null;
 
 const video = document.getElementById('video');
+
+// =========================================================================
+// 12 KOLEKSI FILTER ESTETIK (Y2K, DIGICAM, KODAK, PORTRA, FUJI, VHS, DLL)
+// =========================================================================
+const AESTHETIC_FILTERS = [
+  {
+    id: 'normal',
+    name: 'Normal HD',
+    swatch: '#94a3b8',
+    cssFilter: 'none',
+    overlayCss: 'none',
+    tint: null,
+    vignette: 0,
+    grain: 0,
+    lightLeak: null,
+    camStamp: false
+  },
+  {
+    id: 'y2k-cyber',
+    name: 'Y2K Cyber 2000',
+    swatch: '#ec4899',
+    cssFilter: 'contrast(124%) saturate(142%) brightness(104%) hue-rotate(-8deg)',
+    overlayCss: 'radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.22), rgba(56, 189, 248, 0.16) 70%)',
+    tint: 'rgba(236, 72, 153, 0.11)',
+    vignette: 0.28,
+    grain: 14,
+    lightLeak: 'rgba(56, 189, 248, 0.25)',
+    camStamp: true,
+    stampText: "'00 Y2K"
+  },
+  {
+    id: 'digicam-2005',
+    name: 'Digicam 2005 CCD',
+    swatch: '#38bdf8',
+    cssFilter: 'contrast(118%) saturate(122%) brightness(106%) hue-rotate(6deg)',
+    overlayCss: 'linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(16, 185, 129, 0.08))',
+    tint: 'rgba(56, 189, 248, 0.09)',
+    vignette: 0.22,
+    grain: 18,
+    lightLeak: null,
+    camStamp: true,
+    stampText: "'05 12 14"
+  },
+  {
+    id: 'kodak-gold',
+    name: 'Kodak Gold 200',
+    swatch: '#f59e0b',
+    cssFilter: 'sepia(28%) contrast(114%) saturate(134%) brightness(103%)',
+    overlayCss: 'radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.28), rgba(217, 119, 6, 0.12) 65%)',
+    tint: 'rgba(245, 158, 11, 0.14)',
+    vignette: 0.3,
+    grain: 22,
+    lightLeak: 'rgba(251, 146, 60, 0.34)',
+    camStamp: false
+  },
+  {
+    id: 'kodak-portra',
+    name: 'Kodak Portra 400',
+    swatch: '#fbbf24',
+    cssFilter: 'sepia(16%) contrast(105%) saturate(114%) brightness(107%)',
+    overlayCss: 'linear-gradient(180deg, rgba(254, 243, 199, 0.14), rgba(251, 207, 232, 0.10))',
+    tint: 'rgba(253, 230, 138, 0.10)',
+    vignette: 0.16,
+    grain: 12,
+    lightLeak: null,
+    camStamp: false
+  },
+  {
+    id: 'fuji-superia',
+    name: 'Fuji Superia 400',
+    swatch: '#10b981',
+    cssFilter: 'contrast(112%) saturate(120%) brightness(103%) hue-rotate(-10deg)',
+    overlayCss: 'linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.10))',
+    tint: 'rgba(16, 185, 129, 0.09)',
+    vignette: 0.24,
+    grain: 20,
+    lightLeak: null,
+    camStamp: false
+  },
+  {
+    id: 'vhs-camcorder',
+    name: '90s VHS Cam',
+    swatch: '#a855f7',
+    cssFilter: 'contrast(94%) saturate(128%) brightness(105%) sepia(18%)',
+    overlayCss: 'repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 4px)',
+    tint: 'rgba(168, 85, 247, 0.08)',
+    vignette: 0.38,
+    grain: 26,
+    lightLeak: 'rgba(239, 68, 68, 0.26)',
+    camStamp: true,
+    stampText: "PLAY ▶ 1998"
+  },
+  {
+    id: 'soft-dreamy',
+    name: 'Soft Dreamy Glow',
+    swatch: '#f472b6',
+    cssFilter: 'brightness(110%) contrast(94%) saturate(112%) blur(0.35px)',
+    overlayCss: 'radial-gradient(circle, rgba(255, 255, 255, 0.16), rgba(244, 114, 182, 0.14))',
+    tint: 'rgba(251, 207, 232, 0.14)',
+    vignette: 0.14,
+    grain: 8,
+    lightLeak: null,
+    camStamp: false
+  },
+  {
+    id: 'sunset-leak',
+    name: 'Sunset Film Leak',
+    swatch: '#ef4444',
+    cssFilter: 'sepia(24%) contrast(116%) saturate(138%)',
+    overlayCss: 'linear-gradient(115deg, rgba(239, 68, 68, 0.34) 0%, rgba(245, 158, 11, 0.18) 38%, transparent 72%)',
+    tint: 'rgba(239, 68, 68, 0.10)',
+    vignette: 0.26,
+    grain: 18,
+    lightLeak: 'rgba(239, 68, 68, 0.42)',
+    camStamp: false
+  },
+  {
+    id: 'indie-moody',
+    name: 'Indie Album Fade',
+    swatch: '#64748b',
+    cssFilter: 'contrast(92%) saturate(84%) brightness(98%) sepia(14%)',
+    overlayCss: 'linear-gradient(180deg, rgba(30, 41, 59, 0.18), rgba(15, 23, 42, 0.22))',
+    tint: 'rgba(51, 65, 85, 0.14)',
+    vignette: 0.34,
+    grain: 22,
+    lightLeak: null,
+    camStamp: false
+  },
+  {
+    id: 'editorial-bw',
+    name: '1975 Editorial B&W',
+    swatch: '#f8fafc',
+    cssFilter: 'grayscale(100%) contrast(132%) brightness(102%)',
+    overlayCss: 'none',
+    tint: null,
+    vignette: 0.36,
+    grain: 24,
+    lightLeak: null,
+    camStamp: false
+  },
+  {
+    id: 'sepia-classic',
+    name: 'Sepia Nostalgia',
+    swatch: '#92400e',
+    cssFilter: 'sepia(72%) contrast(112%) brightness(97%)',
+    overlayCss: 'radial-gradient(circle, transparent 50%, rgba(69, 26, 3, 0.32) 100%)',
+    tint: 'rgba(146, 64, 14, 0.12)',
+    vignette: 0.4,
+    grain: 20,
+    lightLeak: null,
+    camStamp: false
+  }
+];
+
+const FILTER_MAP = Object.fromEntries(AESTHETIC_FILTERS.map(f => [f.id, f]));
 
 const TEMPLATE_LIST = [
   { id: 'about-you', title: '01. ABOUT YOU (1975)', defaultCaption: 'ABOUT YOU • THE 1975', desc: 'Koran hitam-putih, lirik lagu, bola biliar #8, gitar rock & Spotify bar', accent: '#e4e4e7', bg: '#18181b', text: '#ffffff', layout: 'strip' },
@@ -36,7 +192,124 @@ function showToast(msg) {
 }
 
 // =========================================================================
-// RENDER QR CODE UNTUK SCAN DARI HP / DEVICE LAIN
+// BANGUN BAR PILIHAN FILTER & LIVE PREVIEW DI KAMERA
+// =========================================================================
+function buildFilterPillsUI() {
+  const row = document.getElementById('filterPillsRow');
+  if (!row) return;
+  row.innerHTML = '';
+
+  AESTHETIC_FILTERS.forEach(flt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'filter-pill' + (flt.id === selectedFilterId ? ' active' : '');
+    btn.dataset.filterId = flt.id;
+    btn.innerHTML = `<span class="filter-swatch" style="background:${flt.swatch}"></span>${flt.name}`;
+    btn.addEventListener('click', () => applyAestheticFilter(flt.id));
+    row.appendChild(btn);
+  });
+}
+
+function applyAestheticFilter(filterId) {
+  selectedFilterId = filterId;
+  const flt = FILTER_MAP[filterId] || FILTER_MAP['normal'];
+
+  // Update tombol aktif
+  document.querySelectorAll('.filter-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.filterId === filterId);
+  });
+
+  // Terapkan filter CSS ke video live
+  video.style.filter = flt.cssFilter;
+
+  // Terapkan overlay cahaya/warna ke viewport kamera
+  const overlay = document.getElementById('liveFilterOverlay');
+  if (overlay) {
+    overlay.style.background = flt.overlayCss !== 'none' ? flt.overlayCss : 'transparent';
+  }
+
+  // Badge nama filter aktif
+  const badge = document.getElementById('activeFilterBadge');
+  if (badge) badge.innerText = `FILTER: ${flt.name.toUpperCase()}`;
+
+  // Date Stamp ala Digicam / Y2K
+  const stamp = document.getElementById('liveCamStamp');
+  if (stamp) {
+    if (flt.camStamp) {
+      stamp.innerText = flt.stampText || "'05 12 14";
+      stamp.classList.remove('hidden');
+    } else {
+      stamp.classList.add('hidden');
+    }
+  }
+}
+
+// Terapkan efek optik filter (Tint, Light Leak, Vignette, Film Grain, Cam Stamp) saat foto dijepret ke Canvas HD
+function applyOpticalPostProcessing(ctx, w, h, flt) {
+  ctx.save();
+
+  // 1. Color Tint Overlay
+  if (flt.tint) {
+    ctx.fillStyle = flt.tint;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // 2. Film Light Leak di sudut kiri atas
+  if (flt.lightLeak) {
+    const leakGrad = ctx.createLinearGradient(0, 0, w * 0.55, h * 0.45);
+    leakGrad.addColorStop(0, flt.lightLeak);
+    leakGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = leakGrad;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // 3. Vignette gelap lembut di tepi lensa
+  if (flt.vignette > 0) {
+    const vig = ctx.createRadialGradient(w / 2, h / 2, w * 0.28, w / 2, h / 2, w * 0.72);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, `rgba(0,0,0,${flt.vignette})`);
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // 4. Analog Film Grain halus
+  if (flt.grain > 0) {
+    const grainCanvas = document.createElement('canvas');
+    grainCanvas.width = 160;
+    grainCanvas.height = 160;
+    const gCtx = grainCanvas.getContext('2d');
+    const imgData = gCtx.createImageData(160, 160);
+    const data = imgData.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const val = (Math.random() - 0.5) * 255;
+      data[i] = val > 0 ? 255 : 0;
+      data[i + 1] = val > 0 ? 255 : 0;
+      data[i + 2] = val > 0 ? 255 : 0;
+      data[i + 3] = flt.grain;
+    }
+    gCtx.putImageData(imgData, 0, 0);
+    const pattern = ctx.createPattern(grainCanvas, 'repeat');
+    ctx.fillStyle = pattern;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // 5. Digital Camera Orange Timecode Stamp (untuk Digicam 2005, Y2K, VHS)
+  if (flt.camStamp) {
+    ctx.font = 'bold 34px "Space Mono", monospace';
+    ctx.textAlign = 'right';
+    ctx.shadowColor = 'rgba(255, 110, 0, 0.95)';
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = '#ff8c00';
+    ctx.fillText(flt.stampText || "'05 12 14", w - 34, h - 30);
+  }
+
+  ctx.restore();
+}
+
+// =========================================================================
+// QR CODE SCAN
 // =========================================================================
 function renderShareQrCode(url) {
   const qrBox = document.getElementById('qrCodeBox');
@@ -531,7 +804,7 @@ function shuffleRandomPreviews() {
 }
 
 // =========================================================================
-// KAMERA FULL HD, SESI JEPRET & AUTO-DRIVE
+// KAMERA FULL HD, SESI JEPRET DENGAN FILTER ESTETIK & AUTO-DRIVE
 // =========================================================================
 async function initCamera(deviceId = null) {
   const errBox = document.getElementById('camErrorBox');
@@ -628,16 +901,26 @@ function triggerFlash() {
 }
 
 function snapPhotoHD() {
+  const flt = FILTER_MAP[selectedFilterId] || FILTER_MAP['normal'];
   const c = document.createElement('canvas');
   c.width = Math.max(video.videoWidth || 1280, 1280);
   c.height = Math.max(video.videoHeight || 960, 960);
+
   const ctx = c.getContext('2d');
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  ctx.filter = document.getElementById('camFilter').value;
+
+  // 1. Gambar frame video dengan filter warna & mirror
+  ctx.save();
+  ctx.filter = flt.cssFilter;
   ctx.translate(c.width, 0);
   ctx.scale(-1, 1);
   ctx.drawImage(video, 0, 0, c.width, c.height);
+  ctx.restore();
+
+  // 2. Terapkan efek optik estetik (grain, light leak, vignette, digicam timestamp)
+  applyOpticalPostProcessing(ctx, c.width, c.height, flt);
+
   return c.toDataURL('image/png', 1.0);
 }
 
@@ -670,7 +953,6 @@ async function startPhotobox() {
   renderRawPhotosGrid();
   await renderMainResultCanvas();
 
-  // Auto-save ke subfolder sesi di Drive + buat QR Code
   autoSaveAllToDrive();
 }
 
@@ -776,7 +1058,7 @@ async function buildGifDataUrl() {
 }
 
 // =========================================================================
-// AUTO-SAVE KE SUBFOLDER DRIVE + GENERATE QR CODE
+// AUTO-SAVE DRIVE, QR & KIRIM EMAIL
 // =========================================================================
 async function postToAppsScript(payload) {
   const res = await fetch(APPS_SCRIPT_URL, {
@@ -800,7 +1082,6 @@ async function autoSaveAllToDrive() {
   showToast("☁️ Membuat folder Drive sesi & menyiapkan QR Code...");
 
   try {
-    // 1. Upload Photostrip utama sekaligus membuat subfolder sesi baru
     const stripDataUrl = document.getElementById('finalCanvas').toDataURL('image/png', 1.0);
     const firstUpload = await postToAppsScript({
       image: stripDataUrl,
@@ -815,7 +1096,6 @@ async function autoSaveAllToDrive() {
       renderShareQrCode(currentSessionFolderUrl);
     }
 
-    // 2. Upload semua foto satuan (Pose 01 - 04) ke dalam subfolder sesi yang sama
     for (let i = 0; i < capturedPhotos.length; i++) {
       await postToAppsScript({
         image: capturedPhotos[i],
@@ -824,7 +1104,6 @@ async function autoSaveAllToDrive() {
       });
     }
 
-    // 3. Render & Upload GIF Boomerang ke subfolder sesi yang sama
     try {
       const { dataUrl: gifDataUrl } = await buildGifDataUrl();
       await postToAppsScript({
@@ -848,9 +1127,6 @@ async function autoSaveAllToDrive() {
   }
 }
 
-// =========================================================================
-// KIRIM HASIL KE EMAIL
-// =========================================================================
 async function sendResultsToEmail() {
   const emailInput = document.getElementById('recipientEmail');
   const sendBtn = document.getElementById('sendEmailBtn');
@@ -894,9 +1170,6 @@ async function sendResultsToEmail() {
   }
 }
 
-// =========================================================================
-// RIWAYAT GOOGLE DRIVE
-// =========================================================================
 async function loadGallery() {
   const grid = document.getElementById('galleryGrid');
   const loader = document.getElementById('galleryLoader');
@@ -930,10 +1203,8 @@ async function loadGallery() {
   }
 }
 
-// =========================================================================
-// INISIALISASI EVENT
-// =========================================================================
 document.addEventListener('DOMContentLoaded', () => {
+  buildFilterPillsUI();
   buildTemplateGridUI();
   initCamera();
   shuffleRandomPreviews();
@@ -952,9 +1223,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target.value) initCamera(e.target.value);
   });
   document.getElementById('poseCount').addEventListener('change', resetSlots);
-  document.getElementById('camFilter').addEventListener('change', e => {
-    video.style.filter = e.target.value;
-  });
   document.getElementById('startBtn').addEventListener('click', startPhotobox);
   document.getElementById('nextToTplBtn').addEventListener('click', () => {
     switchPage('page-template');
@@ -965,14 +1233,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('renderResultBtn').addEventListener('click', async () => {
     if (capturedPhotos.length === 0) {
-      alert("Ambil foto dulu di menu 01. Kamera HD!");
+      alert("Ambil foto dulu di menu 01. Kamera & Filter!");
       return;
     }
     await renderMainResultCanvas();
     renderRawPhotosGrid();
     switchPage('page-result');
     startGifPlayer();
-    // Perbarui upload ke Drive jika user mengganti template setelah sesi foto
     autoSaveAllToDrive();
   });
 
