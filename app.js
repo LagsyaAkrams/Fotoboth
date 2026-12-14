@@ -6,6 +6,8 @@ let currentStream = null;
 let gifLoopTimer = null;
 let gifFrameIdx = 0;
 let currentRandomSet = [];
+let currentSessionFolderId = null;
+let currentSessionFolderUrl = null;
 
 const video = document.getElementById('video');
 
@@ -34,7 +36,31 @@ function showToast(msg) {
 }
 
 // =========================================================================
-// HELPER GAMBAR HD & ORNAMEN DETAIL UNTUK 10 TEMPLATE
+// RENDER QR CODE UNTUK SCAN DARI HP / DEVICE LAIN
+// =========================================================================
+function renderShareQrCode(url) {
+  const qrBox = document.getElementById('qrCodeBox');
+  const linkBtn = document.getElementById('openDriveLink');
+  if (!qrBox || !url) return;
+
+  qrBox.innerHTML = '';
+  new QRCode(qrBox, {
+    text: url,
+    width: 140,
+    height: 140,
+    colorDark: "#09090d",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+
+  if (linkBtn) {
+    linkBtn.href = url;
+    linkBtn.classList.remove('hidden');
+  }
+}
+
+// =========================================================================
+// HELPER GAMBAR HD & ORNAMEN DETAIL 10 TEMPLATE
 // =========================================================================
 function drawImageCoverHD(ctx, img, x, y, w, h) {
   ctx.save();
@@ -122,15 +148,10 @@ function drawBackdropLayer(ctx, tpl, w, h) {
   ctx.save();
 
   if (tpl === 'about-you') {
-    // Koran monokrom + sobekan putih + bola 8 + lirik The 1975
     ctx.fillStyle = '#18181b';
     ctx.fillRect(0, 0, w, h);
-
-    // Tekstur garis koran tipis di background
     ctx.fillStyle = 'rgba(255,255,255,0.06)';
-    for (let y = 30; y < h; y += 22) {
-      ctx.fillRect(24, y, w - 48, 4);
-    }
+    for (let y = 30; y < h; y += 22) ctx.fillRect(24, y, w - 48, 4);
 
     drawTornPaper(ctx, 20, 14, w - 40, 145, '#f4f4f5', -0.01);
     ctx.fillStyle = '#09090b';
@@ -140,7 +161,6 @@ function drawBackdropLayer(ctx, tpl, w, h) {
     ctx.font = 'bold 21px "Space Mono", monospace';
     ctx.fillText('DO YOU THINK I HAVE FORGOTTEN? • THE 1975', w / 2, 130);
 
-    // Lirik "ROCK N' ROLL IS NOT DEAD" di samping kiri
     ctx.save();
     ctx.translate(34, h * 0.42);
     ctx.rotate(-Math.PI / 2);
@@ -148,13 +168,9 @@ function drawBackdropLayer(ctx, tpl, w, h) {
     ctx.font = 'bold 20px "Bebas Neue", sans-serif';
     ctx.fillText("ROCK N' ROLL IS NOT DEAD • 1975", 0, 0);
     ctx.restore();
-  }
-
-  else if (tpl === 'woozi-day') {
-    // 2x2 Grid hitam dengan 4 titik warna, doodle kuning/biru, angka 17 & Happy Birthday
+  } else if (tpl === 'woozi-day') {
     ctx.fillStyle = '#141418';
     ctx.fillRect(0, 0, w, h);
-
     const dots = ['#16a34a', '#ef4444', '#eab308', '#3b82f6'];
     dots.forEach((c, i) => {
       ctx.fillStyle = c;
@@ -162,8 +178,6 @@ function drawBackdropLayer(ctx, tpl, w, h) {
       ctx.arc(w / 2 - 72 + i * 48, 44, 15, 0, Math.PI * 2);
       ctx.fill();
     });
-
-    // Stiker hijau miring HAPPY BIRTHDAY
     ctx.save();
     ctx.translate(250, 114);
     ctx.rotate(-0.07);
@@ -174,48 +188,34 @@ function drawBackdropLayer(ctx, tpl, w, h) {
     ctx.textAlign = 'center';
     ctx.fillText('HAPPY BIRTHDAY', 0, 8);
     ctx.restore();
-  }
-
-  else if (tpl === 'denim-star') {
-    // Denim biru tua dengan tekstur twill diagonal + jahitan putih + bintang denim
+  } else if (tpl === 'denim-star') {
     ctx.fillStyle = '#172554';
     ctx.fillRect(0, 0, w, h);
     ctx.strokeStyle = 'rgba(147, 197, 253, 0.16)';
     ctx.lineWidth = 2;
     for (let i = -h; i < w + h; i += 12) {
-      ctx.beginPath();
-      ctx.moveTo(i, 0);
-      ctx.lineTo(i + h, h);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + h, h); ctx.stroke();
     }
     ctx.strokeStyle = '#dbeafe';
     ctx.lineWidth = 4;
     ctx.setLineDash([14, 10]);
     ctx.strokeRect(24, 24, w - 48, h - 48);
     ctx.setLineDash([]);
-
     ctx.fillStyle = '#eff6ff';
     ctx.font = 'bold 46px "Bebas Neue", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('★ EVERYONE IS A STAR! ★', w / 2, 95);
-  }
-
-  else if (tpl === 'story-love') {
-    // Merah marun + bingkai klasik Story Of Love + sobekan koran
+  } else if (tpl === 'story-love') {
     ctx.fillStyle = '#7f1d1d';
     ctx.fillRect(0, 0, w, h);
     ctx.strokeStyle = '#fecdd3';
     ctx.lineWidth = 4;
     ctx.strokeRect(26, 26, w - 52, h - 52);
-
     ctx.fillStyle = '#fff1f2';
     ctx.font = 'italic 900 48px "Playfair Display", serif';
     ctx.textAlign = 'center';
     ctx.fillText('Story Of Love', w / 2, 96);
-  }
-
-  else if (tpl === 'sulfus-jazz') {
-    // Merah tua + header 7:77 SULFUS JAZZ
+  } else if (tpl === 'sulfus-jazz') {
     ctx.fillStyle = '#5c1118';
     ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#09090b';
@@ -224,41 +224,27 @@ function drawBackdropLayer(ctx, tpl, w, h) {
     ctx.font = 'bold 28px "Space Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('JAZZ', w - 145, 76);
-
     ctx.fillStyle = '#fef2f2';
     ctx.font = 'bold 52px "Bebas Neue", sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('7:77 SULFUS', 88, 96);
-  }
-
-  else if (tpl === 'receiptify-jeans') {
-    // Struk kertas Receiptify putih + bagian bawah saku denim biru berjahit kuning
+  } else if (tpl === 'receiptify-jeans') {
     ctx.fillStyle = '#f8fafc';
     ctx.fillRect(0, 0, w, h);
-
     ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 50px "Space Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('RECEIPTIFY', w / 2, 76);
     ctx.font = 'bold 20px "Space Mono", monospace';
     ctx.fillText('ORDER #0001 • LAST MONTH TRACKS', w / 2, 114);
-
-    // Garis putus-putus struk
     ctx.strokeStyle = '#334155';
     ctx.lineWidth = 3;
     ctx.setLineDash([10, 8]);
-    ctx.beginPath();
-    ctx.moveTo(60, 134);
-    ctx.lineTo(w - 60, 134);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(60, 134); ctx.lineTo(w - 60, 134); ctx.stroke();
     ctx.setLineDash([]);
-  }
-
-  else if (tpl === 'airmail-love') {
-    // Kartu pos vintage + garis miring merah-biru di tepi
+  } else if (tpl === 'airmail-love') {
     ctx.fillStyle = '#e7dcc8';
     ctx.fillRect(0, 0, w, h);
-
     const stripe = 46;
     for (let i = 0; i < w + h; i += stripe * 2) {
       ctx.fillStyle = (i / (stripe * 2)) % 2 === 0 ? '#b91c1c' : '#1d4ed8';
@@ -270,24 +256,18 @@ function drawBackdropLayer(ctx, tpl, w, h) {
       ctx.fillRect(0, y, 26, stripe);
       ctx.fillRect(w - 26, y, 26, stripe);
     }
-
     ctx.fillStyle = '#1e3a8a';
     ctx.font = 'bold 46px "Bebas Neue", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('AIR MAIL • LUCKY IN LOVE', w / 2, 102);
-  }
-
-  else if (tpl === 'starry-collage') {
+  } else if (tpl === 'starry-collage') {
     ctx.fillStyle = '#090d16';
     ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#fde047';
     ctx.font = 'bold 48px "Bebas Neue", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('✦ ALL STARS COLLAGE ✦', w / 2, 98);
-  }
-
-  else if (tpl === 'gingham-player') {
-    // Kotak-kotak gingham merah putih
+  } else if (tpl === 'gingham-player') {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, w, h);
     const sq = 46;
@@ -295,17 +275,10 @@ function drawBackdropLayer(ctx, tpl, w, h) {
       for (let x = 0; x < w; x += sq) {
         const r = Math.floor(y / sq);
         const c = Math.floor(x / sq);
-        if ((r + c) % 2 === 1) {
-          ctx.fillStyle = 'rgba(220, 38, 38, 0.36)';
-          ctx.fillRect(x, y, sq, sq);
-        }
-        if (r % 2 === 1 && c % 2 === 1) {
-          ctx.fillStyle = 'rgba(185, 28, 28, 0.78)';
-          ctx.fillRect(x, y, sq, sq);
-        }
+        if ((r + c) % 2 === 1) { ctx.fillStyle = 'rgba(220, 38, 38, 0.36)'; ctx.fillRect(x, y, sq, sq); }
+        if (r % 2 === 1 && c % 2 === 1) { ctx.fillStyle = 'rgba(185, 28, 28, 0.78)'; ctx.fillRect(x, y, sq, sq); }
       }
     }
-    // Header Music Player
     ctx.fillStyle = '#1e3a8a';
     ctx.fillRect(84, 38, w - 168, 76);
     ctx.strokeStyle = '#ffffff';
@@ -315,21 +288,16 @@ function drawBackdropLayer(ctx, tpl, w, h) {
     ctx.font = 'bold 34px "Bebas Neue", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('▶ NOW PLAYING • OUR PLAYLIST', w / 2, 86);
-  }
-
-  else if (tpl === 'film-vinyl') {
-    // Kertas merah kusut + klise roll film 35mm hitam berlubang putih
+  } else if (tpl === 'film-vinyl') {
     ctx.fillStyle = '#450a0a';
     ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#09090b';
     ctx.fillRect(26, 26, w - 52, h - 52);
-
     ctx.fillStyle = '#f5f5f4';
     for (let y = 44; y < h - 44; y += 52) {
       ctx.fillRect(40, y, 20, 30);
       ctx.fillRect(w - 60, y, 20, 30);
     }
-
     ctx.fillStyle = '#eab308';
     ctx.font = 'bold 38px "Space Mono", monospace';
     ctx.textAlign = 'center';
@@ -339,12 +307,9 @@ function drawBackdropLayer(ctx, tpl, w, h) {
   ctx.restore();
 }
 
-// Layer stiker depan (menimpa sudut foto agar terasa seperti scrapbook asli)
 function drawForegroundStickers(ctx, tpl, w, h) {
   ctx.save();
-
   if (tpl === 'about-you') {
-    // Bola biliar 8 di kanan tengah
     ctx.fillStyle = '#09090b';
     ctx.beginPath(); ctx.arc(w - 58, h * 0.42, 46, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.stroke();
@@ -352,61 +317,43 @@ function drawForegroundStickers(ctx, tpl, w, h) {
     ctx.beginPath(); ctx.arc(w - 58, h * 0.42, 20, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#000'; ctx.font = 'bold 24px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('8', w - 58, h * 0.42 + 8);
-  }
-
-  else if (tpl === 'woozi-day') {
-    // Lingkaran kuning 17 di tengah persilangan grid
+  } else if (tpl === 'woozi-day') {
     ctx.fillStyle = '#facc15';
     ctx.beginPath(); ctx.ellipse(w / 2, h * 0.48, 38, 26, 0.25, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#111827'; ctx.font = 'bold 24px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('17', w / 2, h * 0.48 + 8);
-
-    // Coretan bintang merah & pita kuning bawah
     drawStar(ctx, 90, h - 135, 5, 34, 14, '#ef4444', '#ffffff', 3);
     ctx.fillStyle = '#dc2626';
     ctx.fillRect(w - 430, h - 155, 360, 50);
     ctx.fillStyle = '#fef08a';
     ctx.font = 'bold 30px "Caveat", cursive';
     ctx.fillText('YOU ARE MY YELLOW ★', w - 250, h - 120);
-  }
-
-  else if (tpl === 'denim-star') {
+  } else if (tpl === 'denim-star') {
     drawStar(ctx, 76, 120, 5, 48, 21, '#1e40af', '#93c5fd', 4);
     drawStar(ctx, w - 68, h * 0.46, 5, 44, 19, '#1d4ed8', '#dbeafe', 4);
     drawStar(ctx, 68, h * 0.72, 5, 46, 20, '#1e3a8a', '#bfdbfe', 4);
     drawSafetyPin(ctx, w - 90, 52, 0.35);
     drawSafetyPin(ctx, 88, h - 68, 0.65);
-  }
-
-  else if (tpl === 'story-love') {
-    // Stempel lilin merah kanan atas + sobekan koran kiri bawah
+  } else if (tpl === 'story-love') {
     ctx.fillStyle = '#991b1b';
     ctx.beginPath(); ctx.arc(w - 68, h * 0.32, 42, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#fda4af'; ctx.lineWidth = 4; ctx.stroke();
     ctx.fillStyle = '#fecdd3'; ctx.font = '32px serif'; ctx.textAlign = 'center';
     ctx.fillText('♥', w - 68, h * 0.32 + 10);
-
     drawTornPaper(ctx, 36, h - 225, 310, 155, '#f5f5f4', -0.04);
     ctx.fillStyle = '#1c1917';
     ctx.font = 'bold 22px "Playfair Display", serif';
     ctx.textAlign = 'left';
     ctx.fillText('20 ♥ 21 LOVE ARCHIVE', 56, h - 135);
-  }
-
-  else if (tpl === 'sulfus-jazz') {
-    // Tutup botol soda kiri atas + not balok
+  } else if (tpl === 'sulfus-jazz') {
     ctx.fillStyle = '#dc2626';
     ctx.beginPath(); ctx.arc(64, 72, 44, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#fef2f2'; ctx.lineWidth = 4; ctx.setLineDash([8, 6]); ctx.stroke(); ctx.setLineDash([]);
-
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 56px serif';
     ctx.fillText('𝄞', 46, h * 0.38);
     ctx.fillText('♫', w - 76, h * 0.72);
-  }
-
-  else if (tpl === 'receiptify-jeans') {
-    // Saku celana jeans biru + jahitan kuning + patch bintang di bawah
+  } else if (tpl === 'receiptify-jeans') {
     ctx.fillStyle = '#1e3a8a';
     ctx.fillRect(24, h - 225, w - 48, 200);
     ctx.strokeStyle = '#fbbf24';
@@ -415,19 +362,12 @@ function drawForegroundStickers(ctx, tpl, w, h) {
     ctx.strokeRect(38, h - 210, w - 76, 170);
     ctx.setLineDash([]);
     drawStar(ctx, w - 110, h - 120, 5, 46, 20, '#3b82f6', '#dbeafe', 4);
-  }
-
-  else if (tpl === 'airmail-love') {
+  } else if (tpl === 'airmail-love') {
     drawStar(ctx, 68, h * 0.36, 5, 46, 20, '#991b1b', '#fef2f2', 4);
-    // Pita hitam kanan atas
     ctx.fillStyle = '#09090b';
-    ctx.beginPath();
-    ctx.moveTo(w - 78, 52); ctx.lineTo(w - 124, 26); ctx.lineTo(w - 110, 72); ctx.closePath(); ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(w - 78, 52); ctx.lineTo(w - 32, 26); ctx.lineTo(w - 46, 72); ctx.closePath(); ctx.fill();
-  }
-
-  else if (tpl === 'starry-collage') {
+    ctx.beginPath(); ctx.moveTo(w - 78, 52); ctx.lineTo(w - 124, 26); ctx.lineTo(w - 110, 72); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(w - 78, 52); ctx.lineTo(w - 32, 26); ctx.lineTo(w - 46, 72); ctx.closePath(); ctx.fill();
+  } else if (tpl === 'starry-collage') {
     const starColors = ['#fde047', '#e2e8f0', '#ef4444', '#38bdf8', '#a855f7', '#f97316'];
     let idx = 0;
     for (let y = 50; y < h - 40; y += 110) {
@@ -435,18 +375,12 @@ function drawForegroundStickers(ctx, tpl, w, h) {
       drawStar(ctx, w - 44, y + 40, 5, 36, 15, starColors[(idx + 2) % starColors.length], '#ffffff', 3);
       idx++;
     }
-  }
-
-  else if (tpl === 'gingham-player') {
-    // Bola disko perak kiri bawah + bintang biru
+  } else if (tpl === 'gingham-player') {
     ctx.fillStyle = '#e2e8f0';
     ctx.beginPath(); ctx.arc(76, h - 135, 48, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#475569'; ctx.lineWidth = 3; ctx.stroke();
     drawStar(ctx, w - 68, 125, 5, 42, 18, '#1e3a8a', '#ffffff', 4);
-  }
-
-  else if (tpl === 'film-vinyl') {
-    // Piringan hitam (vinyl) di sudut kiri bawah
+  } else if (tpl === 'film-vinyl') {
     ctx.fillStyle = '#18181b';
     ctx.beginPath(); ctx.arc(92, h - 105, 76, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#52525b'; ctx.lineWidth = 3; ctx.stroke();
@@ -455,13 +389,9 @@ function drawForegroundStickers(ctx, tpl, w, h) {
     ctx.fillStyle = '#ffffff';
     ctx.beginPath(); ctx.arc(92, h - 105, 7, 0, Math.PI * 2); ctx.fill();
   }
-
   ctx.restore();
 }
 
-// =========================================================================
-// CORE RENDERER: MERENDER PHOTOSTRIP HD (UNTUK HASIL UTAMA & THUMBNAIL)
-// =========================================================================
 function loadImageAsync(src) {
   return new Promise(resolve => {
     const img = new Image();
@@ -478,14 +408,7 @@ async function renderStripToCanvas(targetCanvas, tplId, photosArr, captionText) 
   const loadedImgs = await Promise.all(photosArr.map(src => loadImageAsync(src)));
 
   if (theme.layout === 'grid2x2') {
-    const cellW = 680;
-    const cellH = 510;
-    const padX = 80;
-    const gapX = 44;
-    const gapY = 48;
-    const topH = 165;
-    const botH = 195;
-
+    const cellW = 680, cellH = 510, padX = 80, gapX = 44, gapY = 48, topH = 165, botH = 195;
     targetCanvas.width = padX * 2 + cellW * 2 + gapX;
     targetCanvas.height = topH + cellH * 2 + gapY + botH;
 
@@ -505,19 +428,12 @@ async function renderStripToCanvas(targetCanvas, tplId, photosArr, captionText) 
     }
 
     drawForegroundStickers(ctx, tplId, targetCanvas.width, targetCanvas.height);
-
     ctx.fillStyle = theme.text;
     ctx.font = 'bold 48px "Bebas Neue", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(caption, targetCanvas.width / 2, targetCanvas.height - 52);
   } else {
-    const photoW = 920;
-    const photoH = 690;
-    const padX = 84;
-    const gapY = 44;
-    const topH = 155;
-    const botH = 220;
-
+    const photoW = 920, photoH = 690, padX = 84, gapY = 44, topH = 155, botH = 220;
     targetCanvas.width = photoW + padX * 2;
     targetCanvas.height = topH + loadedImgs.length * photoH + (loadedImgs.length - 1) * gapY + botH;
 
@@ -533,7 +449,6 @@ async function renderStripToCanvas(targetCanvas, tplId, photosArr, captionText) 
 
     drawForegroundStickers(ctx, tplId, targetCanvas.width, targetCanvas.height);
 
-    // Footer Box
     const ftrY = targetCanvas.height - botH + 38;
     ctx.fillStyle = (tplId === 'receiptify-jeans' || tplId === 'airmail-love')
       ? 'rgba(255,255,255,0.95)'
@@ -554,7 +469,7 @@ async function renderStripToCanvas(targetCanvas, tplId, photosArr, captionText) 
 }
 
 // =========================================================================
-// BANGUN GRID 10 TEMPLATE DENGAN PREVIEW KANVAS ASLI
+// TEMPLATE GRID PREVIEW
 // =========================================================================
 function makeSamplePose(emoji, label, bgHex) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600">
@@ -623,7 +538,6 @@ async function initCamera(deviceId = null) {
   errBox.classList.add('hidden');
   try {
     if (currentStream) currentStream.getTracks().forEach(t => t.stop());
-
     const constraints = {
       width: { ideal: 1920, min: 1280 },
       height: { ideal: 1080, min: 720 },
@@ -678,6 +592,8 @@ function resetSlots() {
   const container = document.getElementById('previewSlots');
   container.innerHTML = '';
   capturedPhotos = [];
+  currentSessionFolderId = null;
+  currentSessionFolderUrl = null;
   document.getElementById('nextToTplBtn').classList.add('hidden');
   for (let i = 0; i < count; i++) {
     container.innerHTML += `<div class="thumb-slot" id="slot-${i}">POSE 0${i + 1}</div>`;
@@ -754,6 +670,7 @@ async function startPhotobox() {
   renderRawPhotosGrid();
   await renderMainResultCanvas();
 
+  // Auto-save ke subfolder sesi di Drive + buat QR Code
   autoSaveAllToDrive();
 }
 
@@ -785,7 +702,7 @@ function renderRawPhotosGrid() {
 }
 
 // =========================================================================
-// GIF BOOMERANG & GOOGLE DRIVE SYNC
+// GIF BOOMERANG
 // =========================================================================
 function startGifPlayer() {
   if (gifLoopTimer) clearInterval(gifLoopTimer);
@@ -858,11 +775,14 @@ async function buildGifDataUrl() {
   });
 }
 
-async function uploadSingleFileToDrive(base64Data, fileTitle) {
+// =========================================================================
+// AUTO-SAVE KE SUBFOLDER DRIVE + GENERATE QR CODE
+// =========================================================================
+async function postToAppsScript(payload) {
   const res = await fetch(APPS_SCRIPT_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ image: base64Data, title: fileTitle })
+    body: JSON.stringify(payload)
   });
   return await res.json();
 }
@@ -877,35 +797,106 @@ async function autoSaveAllToDrive() {
 
   badge.innerText = "☁️ SAVING...";
   if (btn) btn.disabled = true;
-  showToast("☁️ Auto-backup Photostrip HD, GIF & foto satuan ke Drive...");
+  showToast("☁️ Membuat folder Drive sesi & menyiapkan QR Code...");
 
   try {
+    // 1. Upload Photostrip utama sekaligus membuat subfolder sesi baru
     const stripDataUrl = document.getElementById('finalCanvas').toDataURL('image/png', 1.0);
-    await uploadSingleFileToDrive(stripDataUrl, `${baseTitle} [PHOTOSTRIP]`);
+    const firstUpload = await postToAppsScript({
+      image: stripDataUrl,
+      title: `${baseTitle} [PHOTOSTRIP]`,
+      createSessionFolder: true,
+      sessionName: baseTitle
+    });
 
-    for (let i = 0; i < capturedPhotos.length; i++) {
-      await uploadSingleFileToDrive(capturedPhotos[i], `${baseTitle} [POSE 0${i + 1}]`);
+    if (firstUpload.status === 'success' && firstUpload.folderId) {
+      currentSessionFolderId = firstUpload.folderId;
+      currentSessionFolderUrl = firstUpload.folderUrl;
+      renderShareQrCode(currentSessionFolderUrl);
     }
 
+    // 2. Upload semua foto satuan (Pose 01 - 04) ke dalam subfolder sesi yang sama
+    for (let i = 0; i < capturedPhotos.length; i++) {
+      await postToAppsScript({
+        image: capturedPhotos[i],
+        title: `${baseTitle} [POSE 0${i + 1}]`,
+        sessionFolderId: currentSessionFolderId
+      });
+    }
+
+    // 3. Render & Upload GIF Boomerang ke subfolder sesi yang sama
     try {
       const { dataUrl: gifDataUrl } = await buildGifDataUrl();
-      await uploadSingleFileToDrive(gifDataUrl, `${baseTitle} [ANIMATED GIF]`);
+      await postToAppsScript({
+        image: gifDataUrl,
+        title: `${baseTitle} [ANIMATED GIF]`,
+        sessionFolderId: currentSessionFolderId
+      });
     } catch (gifErr) {
       console.warn("GIF skip:", gifErr);
     }
 
-    badge.innerText = "✅ SAVED HD";
-    if (status) status.innerText = `✅ Tersimpan otomatis di Drive (Photostrip HD + ${capturedPhotos.length} Foto + GIF)`;
-    showToast("✅ Semua foto HD, Photostrip & GIF berhasil tersimpan di Google Drive!");
+    badge.innerText = "✅ QR READY";
+    if (status) status.innerText = `✅ Tersimpan ke Drive! QR Code siap di-scan di menu 03.`;
+    showToast("✅ QR Code siap di-scan & seluruh foto tersimpan di Drive!");
   } catch (err) {
     badge.innerText = "⚠️ ERR";
-    if (status) status.innerText = `❌ Gagal auto-save: ${err.message}`;
+    if (status) status.innerText = `❌ Gagal sync Drive: ${err.message}`;
     showToast("⚠️ Gagal upload ke Drive: " + err.message);
   } finally {
     if (btn) btn.disabled = false;
   }
 }
 
+// =========================================================================
+// KIRIM HASIL KE EMAIL
+// =========================================================================
+async function sendResultsToEmail() {
+  const emailInput = document.getElementById('recipientEmail');
+  const sendBtn = document.getElementById('sendEmailBtn');
+  const emailStatus = document.getElementById('emailStatusMsg');
+  const email = (emailInput.value || '').trim();
+
+  if (!email || !email.includes('@')) {
+    emailStatus.innerText = "⚠️ Masukkan alamat email yang valid.";
+    return;
+  }
+  if (!currentSessionFolderUrl) {
+    emailStatus.innerText = "⏳ Tunggu proses upload Drive & QR selesai terlebih dahulu...";
+    return;
+  }
+
+  sendBtn.disabled = true;
+  sendBtn.innerText = "⏳ MENGIRIM EMAIL...";
+  emailStatus.innerText = "Mengirimkan Photostrip HD, GIF & link Drive ke email...";
+
+  try {
+    const res = await postToAppsScript({
+      action: 'sendEmail',
+      email: email,
+      folderId: currentSessionFolderId,
+      folderUrl: currentSessionFolderUrl,
+      title: document.getElementById('footerText').value || 'Backstage Scrapbook'
+    });
+
+    if (res.status === 'success') {
+      emailStatus.innerText = `✅ Berhasil dikirim ke ${email}! Cek Inbox atau Spam.`;
+      showToast(`✉️ Hasil foto terkirim ke ${email}`);
+      emailInput.value = '';
+    } else {
+      emailStatus.innerText = `❌ Gagal kirim email: ${res.message}`;
+    }
+  } catch (err) {
+    emailStatus.innerText = `❌ Error: ${err.message}`;
+  } finally {
+    sendBtn.disabled = false;
+    sendBtn.innerText = "✉️ KIRIM KE EMAIL";
+  }
+}
+
+// =========================================================================
+// RIWAYAT GOOGLE DRIVE
+// =========================================================================
 async function loadGallery() {
   const grid = document.getElementById('galleryGrid');
   const loader = document.getElementById('galleryLoader');
@@ -940,7 +931,7 @@ async function loadGallery() {
 }
 
 // =========================================================================
-// EVENT LISTENERS & INISIALISASI
+// INISIALISASI EVENT
 // =========================================================================
 document.addEventListener('DOMContentLoaded', () => {
   buildTemplateGridUI();
@@ -981,6 +972,8 @@ document.addEventListener('DOMContentLoaded', () => {
     renderRawPhotosGrid();
     switchPage('page-result');
     startGifPlayer();
+    // Perbarui upload ke Drive jika user mengganti template setelah sesi foto
+    autoSaveAllToDrive();
   });
 
   document.getElementById('dlStripBtn').addEventListener('click', () => {
@@ -1003,7 +996,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('saveDriveBtn').addEventListener('click', autoSaveAllToDrive);
+  document.getElementById('sendEmailBtn').addEventListener('click', sendResultsToEmail);
   document.getElementById('gifSpeed').addEventListener('change', startGifPlayer);
+
   document.getElementById('downloadGifBtn').addEventListener('click', async () => {
     const btn = document.getElementById('downloadGifBtn');
     const status = document.getElementById('gifStatusMsg');
