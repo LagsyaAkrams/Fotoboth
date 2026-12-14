@@ -302,6 +302,30 @@ video {
   height: 100%;
   object-fit: cover;
   transform: scaleX(-1);
+  transition: filter 0.25s ease;
+}
+
+/* LIVE FILTER OVERLAYS (Y2K, KODAK, DIGICAM, LIGHT LEAK) */
+.live-filter-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: all 0.25s ease;
+}
+
+.live-cam-stamp {
+  position: absolute;
+  bottom: 16px;
+  right: 18px;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #ff8c00;
+  text-shadow: 0 0 8px rgba(255, 110, 0, 0.9), 1px 1px 0 #000;
+  letter-spacing: 2px;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .live-pill {
@@ -317,7 +341,21 @@ video {
   display: flex;
   align-items: center;
   gap: 8px;
-  z-index: 2;
+  z-index: 3;
+}
+
+.filter-badge-live {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(15, 15, 22, 0.82);
+  border: 1px solid var(--accent-gold);
+  color: var(--accent-gold);
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  z-index: 3;
 }
 
 .pulse-dot {
@@ -343,7 +381,7 @@ video {
   color: var(--accent-gold);
   text-shadow: 0 0 32px rgba(230, 57, 70, 0.95);
   pointer-events: none;
-  z-index: 3;
+  z-index: 4;
 }
 
 #flash {
@@ -353,11 +391,74 @@ video {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.12s;
-  z-index: 4;
+  z-index: 5;
+}
+
+/* FILTER STRIP BAR */
+.filter-strip-wrapper {
+  margin-top: 14px;
+  background: rgba(10, 10, 15, 0.75);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.filter-strip-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-bottom: 9px;
+  letter-spacing: 0.5px;
+}
+
+.filter-pills-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-red) transparent;
+}
+
+.filter-pill {
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--accent-gold);
+  transform: translateY(-2px);
+}
+
+.filter-pill.active {
+  background: linear-gradient(135deg, rgba(230, 57, 70, 0.9), rgba(185, 28, 28, 0.95));
+  border-color: var(--accent-gold);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.45);
+}
+
+.filter-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  display: inline-block;
 }
 
 .control-deck {
-  margin-top: 16px;
+  margin-top: 12px;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -369,7 +470,7 @@ video {
 }
 
 .control-deck select {
-  max-width: 210px;
+  max-width: 215px;
 }
 
 .error-banner {
@@ -583,7 +684,6 @@ video {
   text-align: center;
 }
 
-/* QR CODE & EMAIL SPLIT CARD */
 .share-split {
   display: grid;
   grid-template-columns: 195px 1fr;
@@ -663,7 +763,6 @@ video {
   width: 100%;
 }
 
-/* GIF & RAW */
 .gif-showcase {
   width: 100%;
   max-width: 420px;
