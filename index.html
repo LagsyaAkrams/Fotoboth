@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BACKSTAGE SCRAPBOOK • HD Photobox, QR & Email Studio</title>
+  <title>BACKSTAGE SCRAPBOOK • Aesthetic Filter, HD Photobox & QR Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
       <span>BACKSTAGE <strong>SCRAPBOOK</strong></span>
     </div>
     <div class="nav-links">
-      <button class="nav-btn active" data-page="page-camera">01. Kamera HD</button>
+      <button class="nav-btn active" data-page="page-camera">01. Kamera & Filter</button>
       <button class="nav-btn" data-page="page-template">02. Template (10)</button>
       <button class="nav-btn" data-page="page-result">03. Hasil, QR & Email</button>
       <button class="nav-btn" data-page="page-gallery">04. Riwayat Drive</button>
@@ -29,23 +29,33 @@
   </nav>
 
   <main class="container">
-    <!-- HALAMAN 1: KAMERA -->
+    <!-- HALAMAN 1: KAMERA & FILTER ESTETIK -->
     <section id="page-camera" class="page active">
       <div class="section-header">
-        <h2>🎬 STUDIO KAMERA HD & AUTO-ARCHIVE</h2>
-        <p>Resolusi Full HD tajam. Setelah selesai, Photostrip, GIF, & foto mentah otomatis tersimpan ke folder Drive khusus untuk di-scan QR.</p>
+        <h2>🎬 STUDIO KAMERA HD & AESTHETIC FILTERS</h2>
+        <p>Pilih filter Y2K, Digicam 2005, Kodak Gold, atau Portra sebelum jepret. Efek film grain & light leak langsung menyatu ke hasil HD.</p>
       </div>
 
       <div class="camera-layout">
         <div class="glass-panel">
-          <div class="video-viewport">
+          <div class="video-viewport" id="videoViewport">
             <div class="live-pill">
               <span class="pulse-dot"></span>
               <span id="resIndicator">HD BOOTH • AUTO-DRIVE ON</span>
             </div>
+            <div class="filter-badge-live" id="activeFilterBadge">FILTER: NORMAL</div>
             <video id="video" autoplay playsinline muted></video>
+            <!-- Overlay visual filter live di atas kamera -->
+            <div id="liveFilterOverlay" class="live-filter-overlay"></div>
+            <div id="liveCamStamp" class="live-cam-stamp hidden">'05 12 14</div>
             <div id="countdown"></div>
             <div id="flash"></div>
+          </div>
+
+          <!-- BAR PILIHAN FILTER CEPAT (ESTETIK PILLS) -->
+          <div class="filter-strip-wrapper">
+            <div class="filter-strip-label">✨ PILIH FILTER ESTETIK (LIVE PREVIEW):</div>
+            <div class="filter-pills-row" id="filterPillsRow"></div>
           </div>
 
           <div class="control-deck">
@@ -59,12 +69,6 @@
             <select id="timerSec" title="Timer Jepret">
               <option value="3">TIMER 3 DETIK</option>
               <option value="5">TIMER 5 DETIK</option>
-            </select>
-            <select id="camFilter" title="Filter Warna">
-              <option value="none">FILTER: NORMAL JERNIH</option>
-              <option value="contrast(108%) saturate(112%)">FILTER: CRISP HD</option>
-              <option value="grayscale(100%) contrast(125%)">FILTER: EDITORIAL B&W</option>
-              <option value="sepia(35%) contrast(108%)">FILTER: VINTAGE 35MM</option>
             </select>
             <button id="startBtn" class="btn btn-primary">⚡ MULAI FOTO</button>
             <button id="nextToTplBtn" class="btn btn-gold hidden">PILIH TEMPLATE ➔</button>
@@ -112,7 +116,6 @@
       </div>
 
       <div class="result-layout">
-        <!-- KOLOM KIRI: PHOTOSTRIP -->
         <div class="glass-panel result-box">
           <h3>🖼️ PHOTOSTRIP PRINT (HD PNG)</h3>
           <div class="canvas-stage">
@@ -126,9 +129,7 @@
           <div id="statusMsg" class="feedback-text"></div>
         </div>
 
-        <!-- KOLOM KANAN: QR SCAN + EMAIL + GIF + RAW -->
         <div class="result-side-col">
-          <!-- KARTU QR SCAN & EMAIL SHARE -->
           <div class="glass-panel result-box">
             <h3>📲 SCAN QR CODE & KIRIM KE EMAIL</h3>
             <div class="share-split">
@@ -150,7 +151,6 @@
             </div>
           </div>
 
-          <!-- KARTU GIF -->
           <div class="glass-panel result-box">
             <h3>🎞️ LIVE BOOMERANG GIF</h3>
             <div class="gif-showcase" id="gifFrameBox">
@@ -173,7 +173,6 @@
             <div id="gifStatusMsg" class="feedback-text"></div>
           </div>
 
-          <!-- KARTU FOTO SATUAN -->
           <div class="glass-panel result-box">
             <h3>📷 SEMUA FOTO SATUAN (RAW HD)</h3>
             <div class="raw-grid" id="rawPhotosGrid"></div>
